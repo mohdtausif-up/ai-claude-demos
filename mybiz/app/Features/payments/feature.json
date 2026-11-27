@@ -1,0 +1,5 @@
+{
+  "key": "payments", "name": "Payment links & gift cards", "icon": "bag", "kind": "section", "default_tier": "premium",
+  "description": "Let customers pay or buy a gift card via UPI, PayPal or a Stripe payment link — no checkout to build.",
+  "default_limits": {}, "sort": 88
+}

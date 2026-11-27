@@ -1,0 +1,17 @@
+{
+  "key": "before_after", "name": "Before & after", "icon": "image", "kind": "section", "default_tier": "premium",
+  "description": "Show transformations side by side — a before photo, an after photo and your label for each pair.",
+  "default_limits": { "items": 0 }, "limit_labels": { "items": "before & after pairs" },
+  "categories": ["salon"], "sort": 82,
+  "collections": {
+    "before_after_items": {
+      "label": "Before & after", "limit": "items", "title_field": "label", "image_field": "after_media_id",
+      "fields": [
+        { "name": "label", "type": "text", "label": "Label (e.g. Colour correction, 6 weeks)", "max": 80 },
+        { "name": "before_media_id", "type": "image", "label": "Before photo", "required": true },
+        { "name": "after_media_id", "type": "image", "label": "After photo", "required": true },
+        { "name": "note", "type": "text", "label": "Short note (optional)", "max": 200 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "key": "season_archive", "name": "Season archive", "icon": "calendar", "kind": "section",
+  "description": "Past fixtures and results, grouped by season. Filled from your Fixtures & Results list automatically.",
+  "default_tier": "premium", "default_limits": {}, "limit_labels": {},
+  "categories": ["sports"], "sort": 309
+}

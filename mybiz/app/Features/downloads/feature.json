@@ -1,0 +1,24 @@
+{
+  "key": "downloads",
+  "name": "Downloads",
+  "icon": "menu",
+  "description": "Share PDFs — menu, brochure, price list, timetable.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "files": 1 },
+  "limit_labels": { "files": "PDF downloads" },
+  "sort": 80,
+  "collections": {
+    "downloads": {
+      "label": "Files",
+      "limit": "files",
+      "title_field": "title",
+      "subtitle_field": "description",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Title (e.g. Full menu)", "required": true, "max": 150 },
+        { "name": "media_id", "type": "file", "label": "PDF file", "required": true },
+        { "name": "description", "type": "text", "label": "Short description", "max": 255 }
+      ]
+    }
+  }
+}

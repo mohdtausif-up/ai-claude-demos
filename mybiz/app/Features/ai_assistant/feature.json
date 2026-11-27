@@ -1,0 +1,3 @@
+{ "key": "ai_assistant", "name": "AI writing assistant", "icon": "sparkle", "kind": "capability", "default_tier": "premium",
+  "default_limits": { "credits_per_month": 50 }, "limit_labels": { "credits_per_month": "AI credits / month" }, "sort": 240,
+  "description": "Draft your About text, catalog descriptions, offers, FAQs, review replies and translations. You review every draft before it goes live." }

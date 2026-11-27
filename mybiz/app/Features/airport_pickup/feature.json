@@ -1,0 +1,6 @@
+{
+  "key": "airport_pickup", "name": "Airport pickup requests", "icon": "send", "kind": "section",
+  "description": "Guests request an airport or station pickup from the page. You confirm the price and time with them.",
+  "default_tier": "premium", "default_limits": { "per_month": 0 }, "limit_labels": { "per_month": "requests / month" },
+  "categories": ["hotel"], "sort": 306
+}

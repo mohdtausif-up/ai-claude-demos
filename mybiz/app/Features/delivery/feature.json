@@ -1,0 +1,10 @@
+{
+  "key": "delivery",
+  "name": "Delivery info",
+  "icon": "bag",
+  "description": "Delivery areas, fees, minimum order, a live same-day cut-off banner and delivery-app buttons.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": {},
+  "sort": 25
+}

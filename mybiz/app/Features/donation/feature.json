@@ -1,0 +1,5 @@
+{
+  "key": "donation", "name": "Donation link", "icon": "heart", "kind": "section", "default_tier": "free",
+  "description": "A button that opens your own donation page (for example your bank or UPI page). BizPage does not process donations.",
+  "default_limits": {}, "categories": ["community"], "sort": 86
+}

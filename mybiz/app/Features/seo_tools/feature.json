@@ -1,0 +1,10 @@
+{
+  "key": "seo_tools",
+  "name": "SEO tools",
+  "icon": "search",
+  "description": "Custom page title, meta description and social share image.",
+  "kind": "capability",
+  "default_tier": "premium",
+  "default_limits": {},
+  "sort": 140
+}

@@ -1,0 +1,11 @@
+{
+  "key": "analytics",
+  "name": "Analytics",
+  "icon": "chart",
+  "description": "Page views and visitors. Click tracking (call, WhatsApp, directions) and longer history on Premium.",
+  "kind": "capability",
+  "default_tier": "free",
+  "default_limits": { "days": 7, "clicks": false, "export": false },
+  "limit_labels": { "days": "days of history", "clicks": "click tracking, heatmap & top links", "export": "CSV export" },
+  "sort": 120
+}

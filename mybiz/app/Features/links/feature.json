@@ -1,0 +1,32 @@
+{
+  "key": "links",
+  "name": "Custom Links",
+  "icon": "link",
+  "description": "Link-in-bio style buttons: menu PDF, delivery apps, booking pages…",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "links": 3 },
+  "limit_labels": { "links": "link buttons" },
+  "sort": 5,
+  "collections": {
+    "links": {
+      "label": "Links",
+      "limit": "links",
+      "title_field": "label",
+      "subtitle_field": "url",
+      "fields": [
+        { "name": "label", "type": "text", "label": "Button text", "required": true, "max": 100 },
+        { "name": "url", "type": "url", "label": "Link", "required": true },
+        { "name": "icon", "type": "select", "label": "Icon", "options": [
+          { "value": "link", "label": "Link" },
+          { "value": "menu", "label": "Menu / document" },
+          { "value": "bag", "label": "Order / shop" },
+          { "value": "calendar", "label": "Booking" },
+          { "value": "pin", "label": "Map" },
+          { "value": "star", "label": "Review us" },
+          { "value": "play", "label": "Video" }
+        ] }
+      ]
+    }
+  }
+}

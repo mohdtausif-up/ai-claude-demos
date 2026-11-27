@@ -1,0 +1,2 @@
+{ "key": "csv_import", "name": "CSV import / export", "icon": "menu", "kind": "capability", "default_tier": "premium", "default_limits": {}, "sort": 185,
+  "description": "Bulk-import or export your catalog with a spreadsheet." }

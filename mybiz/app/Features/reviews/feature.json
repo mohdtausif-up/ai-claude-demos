@@ -1,0 +1,11 @@
+{
+  "key": "reviews",
+  "name": "Reviews & Ratings",
+  "icon": "star",
+  "description": "Star ratings and comments from customers, moderated by you. Owner replies on Premium.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "reply": false },
+  "limit_labels": { "reply": "owner replies" },
+  "sort": 60
+}

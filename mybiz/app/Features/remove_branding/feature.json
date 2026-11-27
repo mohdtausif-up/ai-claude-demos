@@ -1,0 +1,10 @@
+{
+  "key": "remove_branding",
+  "name": "Remove BizPage branding",
+  "icon": "badge",
+  "description": "Hide the “Powered by BizPage” badge from your page footer.",
+  "kind": "capability",
+  "default_tier": "premium",
+  "default_limits": {},
+  "sort": 130
+}

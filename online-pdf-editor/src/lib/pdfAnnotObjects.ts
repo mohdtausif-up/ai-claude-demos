@@ -27,7 +27,7 @@ const NOTE_ICON_SIZE = 20;
  * scaleContent/translateContent) without touching /Annots, so it's the one
  * case this function corrects for.
  */
-function finalBox(originalBox: PdfBox, ref: PageRef): { box: PdfBox; scale: number } {
+export function finalBox(originalBox: PdfBox, ref: PageRef): { box: PdfBox; scale: number } {
   if (!ref.resize) return { box: originalBox, scale: 1 };
   // applyTransforms (pdfBuild.ts) fits the *cropped* box into the resize
   // target, not the full original box — the fit scale/offset must be derived

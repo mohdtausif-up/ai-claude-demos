@@ -1,0 +1,18 @@
+{
+  "key": "combo", "name": "Combo builder", "icon": "tag", "kind": "section",
+  "description": "Bundle dishes or drinks into a set with one price, e.g. Thali + Lassi + Dessert.",
+  "default_tier": "premium", "default_limits": { "combos": 0 }, "limit_labels": { "combos": "combos" },
+  "categories": ["restaurant"], "sort": 302,
+  "collections": {
+    "combos": {
+      "label": "Combos", "limit": "combos", "title_field": "title", "subtitle_field": "price", "image_field": "media_id",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Combo name", "required": true, "max": 120 },
+        { "name": "items", "type": "textarea", "label": "Included items (one per line)", "required": true, "max": 600 },
+        { "name": "price", "type": "number", "label": "Combo price" },
+        { "name": "description", "type": "textarea", "label": "Description", "max": 400 },
+        { "name": "media_id", "type": "image", "label": "Photo" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "key": "awards",
+  "name": "Awards & press",
+  "icon": "star",
+  "description": "Show the awards you have won and the press coverage you have had — with logos and links.",
+  "kind": "section",
+  "default_tier": "premium",
+  "default_limits": { "awards": 0, "press": 0 },
+  "limit_labels": { "awards": "awards", "press": "press mentions" },
+  "sort": 61,
+  "collections": {
+    "award_items": {
+      "label": "Awards",
+      "limit": "awards",
+      "title_field": "title",
+      "subtitle_field": "issuer",
+      "image_field": "media_id",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Award", "required": true, "max": 150 },
+        { "name": "issuer", "type": "text", "label": "Awarded by", "max": 150 },
+        { "name": "year", "type": "number", "label": "Year" },
+        { "name": "media_id", "type": "image", "label": "Badge / photo (optional)" },
+        { "name": "link", "type": "url", "label": "Link (optional)", "max": 500 }
+      ]
+    },
+    "press_items": {
+      "label": "Press",
+      "limit": "press",
+      "title_field": "headline",
+      "subtitle_field": "outlet",
+      "image_field": "media_id",
+      "fields": [
+        { "name": "outlet", "type": "text", "label": "Publication", "required": true, "max": 120 },
+        { "name": "headline", "type": "text", "label": "Headline", "required": true, "max": 200 },
+        { "name": "published_on", "type": "datetime", "label": "Published on" },
+        { "name": "media_id", "type": "image", "label": "Logo (optional)" },
+        { "name": "link", "type": "url", "label": "Article link", "max": 500 }
+      ]
+    }
+  }
+}

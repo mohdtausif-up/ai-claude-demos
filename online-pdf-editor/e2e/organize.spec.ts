@@ -33,7 +33,7 @@ test('rejects a non-PDF file with a clear error, not a crash', async ({ page }) 
 
   await page.goto('/');
   await page.getByTestId('file-input').setInputFiles(txtPath);
-  await expect(page.getByRole('alert')).toContainText(/not a pdf file/i);
+  await expect(page.getByRole('alert')).toContainText(/not a pdf or image file/i);
   // The landing page must still be usable afterwards.
   await expect(page.getByRole('heading', { name: 'ClientPDF' })).toBeVisible();
 });

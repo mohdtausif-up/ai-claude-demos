@@ -8,9 +8,12 @@ import PrivacyBanner from './components/common/PrivacyBanner';
 import Toasts from './components/common/Toasts';
 import Editor from './components/Editor';
 import { useDocumentStore } from './store/documentStore';
+import { startAutosave } from './tools/autosave';
 
 export default function App() {
   const hasDoc = useDocumentStore((s) => s.doc !== null);
+
+  useEffect(() => startAutosave(), []);
 
   // Warn before an accidental tab close discards unsaved edits (no data leaves
   // the browser either way — this is purely a "did you mean to?" guard).

@@ -1,0 +1,10 @@
+{
+  "key": "whatsapp_order",
+  "name": "WhatsApp ordering",
+  "icon": "chat",
+  "description": "“Order on WhatsApp” buttons on every catalog item with your own pre-filled message.",
+  "kind": "capability",
+  "default_tier": "free",
+  "default_limits": {},
+  "sort": 105
+}

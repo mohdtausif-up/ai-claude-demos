@@ -1,0 +1,10 @@
+{
+  "key": "live_status",
+  "name": "Live status badge",
+  "icon": "badge",
+  "description": "Flip a status with one tap — “Match LIVE”, “Fresh batch ready”, “Rooms available tonight”. Auto-expires.",
+  "kind": "capability",
+  "default_tier": "premium",
+  "default_limits": {},
+  "sort": 4
+}

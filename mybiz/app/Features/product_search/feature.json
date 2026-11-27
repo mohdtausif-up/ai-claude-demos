@@ -1,0 +1,6 @@
+{
+  "key": "product_search", "name": "Product search", "icon": "search", "kind": "section",
+  "description": "A search box over your products so shoppers find what they need on your page, with no page reload.",
+  "default_tier": "free", "default_limits": {}, "limit_labels": {},
+  "categories": ["store"], "sort": 311
+}

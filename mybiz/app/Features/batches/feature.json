@@ -1,0 +1,22 @@
+{
+  "key": "batches", "name": "Batches & start dates", "icon": "calendar", "kind": "section", "default_tier": "premium",
+  "description": "Upcoming batches with start dates and seats left. Full batches are marked; past batches drop off automatically.",
+  "default_limits": { "items": 3 }, "limit_labels": { "items": "batches" },
+  "categories": ["gym"], "sort": 85,
+  "collections": {
+    "batches": {
+      "label": "Batches", "limit": "items", "title_field": "title", "subtitle_field": "start_date",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Batch name (e.g. Morning yoga — beginners)", "required": true, "max": 120 },
+        { "name": "start_date", "type": "datetime", "label": "Start date & time", "required": true },
+        { "name": "schedule", "type": "text", "label": "Schedule (e.g. Mon/Wed/Fri 7 AM)", "max": 80 },
+        { "name": "seats_total", "type": "number", "label": "Seats in this batch" },
+        { "name": "seats_left", "type": "number", "label": "Seats left" },
+        { "name": "status", "type": "select", "label": "Status", "options": [
+          { "value": "open", "label": "Open for enrolment" },
+          { "value": "full", "label": "Full" }
+        ] }
+      ]
+    }
+  }
+}

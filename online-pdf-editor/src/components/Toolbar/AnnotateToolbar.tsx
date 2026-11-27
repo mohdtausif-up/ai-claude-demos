@@ -1,5 +1,6 @@
 import { STANDARD_FONT_FAMILIES, type TextAlign } from '../../lib/annotations';
 import { useAnnotateStore, type AnnotateTool } from '../../store/annotateStore';
+import { useNarrow } from '../../lib/useNarrow';
 import { useUiStore } from '../../store/uiStore';
 
 const TOOLS: { id: AnnotateTool; label: string; icon: string; hint: string }[] = [
@@ -18,20 +19,25 @@ const TOOLS: { id: AnnotateTool; label: string; icon: string; hint: string }[] =
   { id: 'link', label: 'Link', icon: '🔗', hint: 'Drag to place a clickable link area' },
   { id: 'note', label: 'Note', icon: '🗨', hint: 'Click to place a sticky note' },
   { id: 'signature', label: 'Signature', icon: '✒️', hint: 'Draw, type or upload a signature' },
+  { id: 'image', label: 'Image', icon: '🖼', hint: 'Add a PNG or JPG image, then move and resize it' },
 ];
+
+/** Phones get the basics only — see useNarrow. */
+const BASIC_TOOLS = new Set<AnnotateTool>(['select', 'text', 'draw', 'highlight', 'note', 'signature', 'image']);
 
 const ALIGNS: TextAlign[] = ['left', 'center', 'right'];
 
 export default function AnnotateToolbar() {
   const tool = useAnnotateStore((s) => s.tool);
   const setTool = useAnnotateStore((s) => s.setTool);
+  const narrow = useNarrow();
   const style = useAnnotateStore((s) => s.style);
   const setStyle = useAnnotateStore((s) => s.setStyle);
 
   return (
     <div className="border-b border-slate-200 bg-white px-3 py-2">
       <div className="flex flex-wrap items-center gap-1">
-        {TOOLS.map((t) => (
+        {TOOLS.filter((t) => !narrow || BASIC_TOOLS.has(t.id)).map((t) => (
           <button
             key={t.id}
             type="button"
@@ -148,6 +154,7 @@ export default function AnnotateToolbar() {
 
         {tool === 'select' && <p className="text-slate-500">Click an annotation to move, resize or delete it (Delete key).</p>}
 
+        {tool === 'image' && <p className="text-slate-500">Choose a PNG or JPG, then drag it into place and resize it.</p>}
         {tool === 'signature' && <p className="text-slate-500">Draw, type or upload a signature, then drag it into place.</p>}
       </div>
     </div>

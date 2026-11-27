@@ -1,0 +1,2 @@
+{ "key": "tracking_tags", "name": "Pixel & analytics tags", "icon": "chart", "kind": "capability", "default_tier": "premium", "default_limits": {}, "sort": 175,
+  "description": "Add your Meta Pixel, Google Analytics 4 and Google Tag Manager IDs (loaded only after visitor consent)." }

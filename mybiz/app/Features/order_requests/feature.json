@@ -1,0 +1,11 @@
+{
+  "key": "order_requests",
+  "name": "Order requests",
+  "icon": "bag",
+  "description": "Cart-less order requests: customers pick items, you confirm and prepare them, and customers track status with a reference code. No payments are taken.",
+  "kind": "section",
+  "default_tier": "premium",
+  "default_limits": { "per_month": 0 },
+  "limit_labels": { "per_month": "order requests / month" },
+  "sort": 23
+}

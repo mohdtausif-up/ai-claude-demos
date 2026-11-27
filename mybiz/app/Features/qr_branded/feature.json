@@ -1,0 +1,10 @@
+{
+  "key": "qr_branded",
+  "name": "Branded QR kit",
+  "icon": "qr",
+  "description": "Printable posters, table tents, stickers and business cards with your logo and colours (basic kit is free).",
+  "kind": "capability",
+  "default_tier": "premium",
+  "default_limits": {},
+  "sort": 160
+}

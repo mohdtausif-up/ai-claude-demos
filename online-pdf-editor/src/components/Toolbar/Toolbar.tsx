@@ -10,6 +10,9 @@ import { setFlattenForms } from '../../tools/forms/commands';
 import { protectAndDownload } from '../../tools/security/actions';
 import type { ProtectOptions } from '../../lib/qpdfClient';
 import DesignDialog from './DesignDialog';
+import { useNarrow } from '../../lib/useNarrow';
+import ToolsMenu from './ToolsMenu';
+import AutosaveToggle from './AutosaveToggle';
 import ProtectDialog from './ProtectDialog';
 import RangeDialog from './RangeDialog';
 import ResizeDialog from './ResizeDialog';
@@ -28,6 +31,7 @@ export default function Toolbar() {
   const setTool = useUiStore((s) => s.setTool);
   const currentPageId = useUiStore((s) => s.currentPageId);
 
+  const narrow = useNarrow();
   const [dialog, setDialog] = useState<Dialog>(null);
   const [exporting, setExporting] = useState(false);
   const [protecting, setProtecting] = useState(false);
@@ -68,7 +72,7 @@ export default function Toolbar() {
   };
 
   return (
-    <div className="flex items-center gap-1 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2">
+    <div role="toolbar" aria-label="Document tools" className="flex items-center gap-1 overflow-x-auto border-b border-slate-200 bg-white px-3 py-2">
       <button type="button" onClick={() => void closeDocument()} className="rounded px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-100" title="Close document">
         ← Close
       </button>
@@ -98,51 +102,58 @@ export default function Toolbar() {
           Flatten on export
         </label>
       )}
-      <ToolButton
-        onClick={() => (targetIds.length ? runCommand(rotatePages(targetIds, 90)) : reportError(new Error('Select a page first.')))}
-      >
-        ⟳ Rotate right
-      </ToolButton>
-      <ToolButton onClick={() => (targetIds.length ? runCommand(rotatePages(targetIds, -90)) : reportError(new Error('Select a page first.')))}>
-        ⟲ Rotate left
-      </ToolButton>
-      <ToolButton active={activeTool === 'crop'} onClick={() => setTool(activeTool === 'crop' ? 'organize' : 'crop')} disabled={!currentPageId}>
-        Crop
-      </ToolButton>
-      <ToolButton onClick={() => setDialog('resize')}>Resize</ToolButton>
-      <ToolButton onClick={() => setDialog('design')}>Design…</ToolButton>
-      <ToolButton onClick={() => setDialog('protect')} disabled={protecting}>
-        {protecting ? 'Protecting…' : 'Protect…'}
-      </ToolButton>
-      <ToolButton onClick={() => (targetIds.length ? void confirmAndDelete(targetIds) : reportError(new Error('Select a page first.')))}>
-        Delete
-      </ToolButton>
-      <ToolButton onClick={() => setDialog('extract')}>Extract…</ToolButton>
+      {!narrow && (
+        <>
+          <ToolButton
+            onClick={() => (targetIds.length ? runCommand(rotatePages(targetIds, 90)) : reportError(new Error('Select a page first.')))}
+          >
+            ⟳ Rotate right
+          </ToolButton>
+          <ToolButton onClick={() => (targetIds.length ? runCommand(rotatePages(targetIds, -90)) : reportError(new Error('Select a page first.')))}>
+            ⟲ Rotate left
+          </ToolButton>
+          <ToolButton active={activeTool === 'crop'} onClick={() => setTool(activeTool === 'crop' ? 'organize' : 'crop')} disabled={!currentPageId}>
+            Crop
+          </ToolButton>
+          <ToolButton onClick={() => setDialog('resize')}>Resize</ToolButton>
+          <ToolButton onClick={() => setDialog('design')}>Design…</ToolButton>
+          <ToolsMenu />
+          <ToolButton onClick={() => setDialog('protect')} disabled={protecting}>
+            {protecting ? 'Protecting…' : 'Protect…'}
+          </ToolButton>
+          <ToolButton onClick={() => (targetIds.length ? void confirmAndDelete(targetIds) : reportError(new Error('Select a page first.')))}>
+            Delete
+          </ToolButton>
+          <ToolButton onClick={() => setDialog('extract')}>Extract…</ToolButton>
 
-      <Divider />
+          <Divider />
 
-      <ToolButton onClick={() => setDialog('split-range')}>Split by range…</ToolButton>
-      <ToolButton onClick={() => setDialog('split-every')}>Split every N…</ToolButton>
+          <ToolButton onClick={() => setDialog('split-range')}>Split by range…</ToolButton>
+          <ToolButton onClick={() => setDialog('split-every')}>Split every N…</ToolButton>
 
-      <Divider />
+          <Divider />
 
-      <label className="cursor-pointer rounded px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-100">
-        + Insert file
-        <input
-          ref={insertInputRef}
-          type="file"
-          accept="application/pdf,.pdf"
-          multiple
-          className="hidden"
-          onChange={(e) => {
-            insertAt(e.target.files, 'file');
-            e.target.value = '';
-          }}
-        />
-      </label>
-      <ToolButton onClick={() => insertAt(null, 'blank-after')}>+ Blank page</ToolButton>
+          <label className="cursor-pointer rounded px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-100">
+            + Insert file
+            <input
+              ref={insertInputRef}
+              type="file"
+              accept="application/pdf,.pdf"
+              multiple
+              className="hidden"
+              onChange={(e) => {
+                insertAt(e.target.files, 'file');
+                e.target.value = '';
+              }}
+            />
+          </label>
+          <ToolButton onClick={() => insertAt(null, 'blank-after')}>+ Blank page</ToolButton>
+        </>
+      )}
 
       <div className="flex-1" />
+
+      <AutosaveToggle />
 
       <ToolButton onClick={undo} disabled={past.length === 0} title="Undo (Ctrl+Z)">
         ↩ Undo

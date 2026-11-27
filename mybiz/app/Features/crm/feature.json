@@ -1,0 +1,2 @@
+{ "key": "crm", "name": "Lead inbox (mini-CRM)", "icon": "mail", "kind": "capability", "default_tier": "premium", "default_limits": {}, "sort": 6,
+  "description": "Every enquiry and booking in one inbox — status, notes, search, export, reply by email or WhatsApp." }

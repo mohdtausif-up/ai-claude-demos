@@ -1,0 +1,23 @@
+{
+  "key": "amenities", "name": "Amenities", "icon": "check", "kind": "section",
+  "description": "Show what you offer (Wi-Fi, parking, breakfast and more) with simple icons.",
+  "default_tier": "free", "default_limits": { "items": 8 }, "limit_labels": { "items": "amenities" },
+  "categories": ["hotel"], "sort": 304,
+  "collections": {
+    "amenities": {
+      "label": "Amenities", "limit": "items", "title_field": "title", "subtitle_field": "icon",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Amenity (e.g. Free Wi-Fi)", "required": true, "max": 60 },
+        { "name": "icon", "type": "select", "label": "Icon", "options": [
+          { "value": "wifi", "label": "Wi-Fi" }, { "value": "ac", "label": "Air-conditioned" }, { "value": "parking", "label": "Parking" },
+          { "value": "pool", "label": "Pool" }, { "value": "breakfast", "label": "Breakfast" }, { "value": "gym", "label": "Gym" },
+          { "value": "pet", "label": "Pet friendly" }, { "value": "tv", "label": "TV" }, { "value": "laundry", "label": "Laundry" },
+          { "value": "kitchen", "label": "Kitchen" }, { "value": "power", "label": "Power backup" }, { "value": "lift", "label": "Lift" },
+          { "value": "hot_water", "label": "Hot water" }, { "value": "spa", "label": "Spa" }, { "value": "bar", "label": "Bar" },
+          { "value": "security", "label": "24h security" }, { "value": "wheelchair", "label": "Wheelchair access" },
+          { "value": "ev_charging", "label": "EV charging" }
+        ] }
+      ]
+    }
+  }
+}

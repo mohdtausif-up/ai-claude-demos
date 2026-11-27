@@ -1,0 +1,2 @@
+{ "key": "visitor_referrals", "name": "Visitor referrals", "icon": "users", "kind": "capability", "default_tier": "business", "default_limits": {}, "sort": 246,
+  "description": "Visitors get a unique share code. A friend who uses it gets your offer; redemptions are capped per code and per site." }

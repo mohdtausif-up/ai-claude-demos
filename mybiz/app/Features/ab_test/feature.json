@@ -1,0 +1,2 @@
+{ "key": "ab_test", "name": "A/B test (hero)", "icon": "chart", "kind": "capability", "default_tier": "business", "default_limits": {}, "sort": 245,
+  "description": "Test a second hero headline and photo. Each visitor sees one version; the winner is applied automatically when the result is significant." }

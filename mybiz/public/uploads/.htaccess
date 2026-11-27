@@ -1,0 +1,14 @@
+# Serve images and PDF downloads only; never run scripts from the uploads directory.
+php_flag engine off
+Options -Indexes -ExecCGI
+<FilesMatch "\.(?!(webp|jpe?g|png|gif|pdf)$)[^.]+$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  <FilesMatch "\.pdf$">
+    # PDFs can carry active content: always download, never render inline on our origin.
+    Header set Content-Disposition "attachment"
+    Header set Content-Security-Policy "default-src 'none'; sandbox"
+    Header set X-Content-Type-Options "nosniff"
+  </FilesMatch>
+</IfModule>

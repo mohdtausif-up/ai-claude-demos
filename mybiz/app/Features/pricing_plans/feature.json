@@ -1,0 +1,28 @@
+{
+  "key": "pricing_plans",
+  "name": "Pricing / Membership Plans",
+  "icon": "badge",
+  "description": "Plan cards for memberships, packages or set menus — with a highlighted favourite.",
+  "kind": "section",
+  "default_tier": "premium",
+  "default_limits": { "plans": 0 },
+  "limit_labels": { "plans": "plan cards" },
+  "sort": 50,
+  "collections": {
+    "pricing_plans": {
+      "label": "Plans",
+      "limit": "plans",
+      "title_field": "name",
+      "subtitle_field": "price",
+      "fields": [
+        { "name": "name", "type": "text", "label": "Plan name", "required": true, "max": 100 },
+        { "name": "price", "type": "number", "label": "Price" },
+        { "name": "period", "type": "text", "label": "Per (e.g. month, 3 months, session)", "max": 30 },
+        { "name": "features", "type": "textarea", "label": "What's included — one per line", "max": 1500 },
+        { "name": "is_highlighted", "type": "bool", "label": "Highlight as most popular", "default": false },
+        { "name": "cta_label", "type": "text", "label": "Button text (e.g. Join now)", "max": 40 },
+        { "name": "cta_url", "type": "url", "label": "Button link (optional — defaults to WhatsApp / enquiry)" }
+      ]
+    }
+  }
+}

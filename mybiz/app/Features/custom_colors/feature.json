@@ -1,0 +1,10 @@
+{
+  "key": "custom_colors",
+  "name": "Custom colours",
+  "icon": "palette",
+  "description": "Pick your own brand colours on top of any theme (contrast-checked).",
+  "kind": "capability",
+  "default_tier": "premium",
+  "default_limits": {},
+  "sort": 150
+}

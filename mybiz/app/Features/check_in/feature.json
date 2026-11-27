@@ -1,0 +1,16 @@
+{
+  "key": "check_in", "name": "Check-in, check-out & house rules", "icon": "clock", "kind": "section",
+  "description": "Check-in and check-out times and your house rules, in one place for guests.",
+  "default_tier": "free", "default_limits": { "items": 1 }, "limit_labels": { "items": "entries" },
+  "categories": ["hotel"], "sort": 303,
+  "collections": {
+    "stay_info": {
+      "label": "Stay information", "limit": "items", "title_field": "checkin",
+      "fields": [
+        { "name": "checkin", "type": "text", "label": "Check-in time (e.g. From 2 PM)", "max": 20 },
+        { "name": "checkout", "type": "text", "label": "Check-out time (e.g. Until 11 AM)", "max": 20 },
+        { "name": "house_rules", "type": "textarea", "label": "House rules (one per line)", "max": 1200 }
+      ]
+    }
+  }
+}

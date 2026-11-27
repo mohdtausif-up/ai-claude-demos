@@ -1,0 +1,11 @@
+{
+  "key": "booking",
+  "name": "Reservations & appointments",
+  "icon": "calendar",
+  "description": "Table reservations, appointment or stay requests. You confirm or decline; customers are notified.",
+  "kind": "section",
+  "default_tier": "premium",
+  "default_limits": { "per_month": 0 },
+  "limit_labels": { "per_month": "requests / month" },
+  "sort": 22
+}

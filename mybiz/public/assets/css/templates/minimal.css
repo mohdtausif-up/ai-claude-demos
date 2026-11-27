@@ -1,0 +1,15 @@
+/* Minimal — typography first, hairlines, no shadows, list-style content. */
+.tpl-minimal .hero { padding: 72px 0 40px; border-bottom: 1px solid var(--border); }
+.tpl-minimal .hero-media { display: none; }
+.tpl-minimal .hero-logo { width: 56px; height: 56px; border: 0; box-shadow: none; margin-bottom: 18px; }
+.tpl-minimal .hero h1 { font-size: clamp(34px, 8vw, 68px); font-weight: 800; letter-spacing: -.03em; }
+.tpl-minimal .sec:nth-of-type(even) { background: transparent; }
+.tpl-minimal .sec { border-bottom: 1px solid var(--border); }
+.tpl-minimal .sec-title { font-size: 14px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.tpl-minimal .card { box-shadow: none; border-width: 0 0 1px; border-radius: 0; background: transparent; }
+.tpl-minimal .cards { grid-template-columns: 1fr; gap: 0; }
+.tpl-minimal .card-img { display: none; }
+.tpl-minimal .card-body { padding: 14px 0; }
+.tpl-minimal .link-btn { box-shadow: none; border-radius: 0; border-width: 0 0 1px; }
+.tpl-minimal .gallery { gap: 2px; }
+.tpl-minimal .g-item img { border-radius: 0; }

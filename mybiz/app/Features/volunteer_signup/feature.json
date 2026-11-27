@@ -1,0 +1,6 @@
+{
+  "key": "volunteer_signup", "name": "Volunteer sign-up", "icon": "heart", "kind": "section", "default_tier": "free",
+  "description": "A volunteer sign-up form with availability and skills. Sign-ups land in your enquiries inbox as Volunteer.",
+  "default_limits": { "per_month": 20 }, "limit_labels": { "per_month": "sign-ups / month" },
+  "categories": ["community"], "sort": 87
+}

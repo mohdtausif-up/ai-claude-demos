@@ -1,0 +1,24 @@
+{
+  "key": "gallery",
+  "name": "Gallery",
+  "icon": "image",
+  "description": "Photo grid with lightbox and captions. Albums on Premium.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "images": 6, "albums": false },
+  "limit_labels": { "images": "photos", "albums": "albums" },
+  "sort": 30,
+  "collections": {
+    "gallery_items": {
+      "label": "Photos",
+      "limit": "images",
+      "title_field": "caption",
+      "image_field": "media_id",
+      "fields": [
+        { "name": "media_id", "type": "image", "label": "Photo", "required": true },
+        { "name": "caption", "type": "text", "label": "Caption (also used as alt text)", "max": 255 },
+        { "name": "album", "type": "text", "label": "Album", "max": 100, "requires_limit": "albums" }
+      ]
+    }
+  }
+}

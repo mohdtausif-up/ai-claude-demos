@@ -9,6 +9,7 @@
  */
 import type { AnnotationObject } from './annotations';
 import type { DesignSettings } from './design';
+import type { DesignedField } from './formDesign';
 import type { FieldValue, FormFieldInfo } from './formFields';
 
 export type Rotation = 0 | 90 | 180 | 270;
@@ -61,6 +62,8 @@ export interface PageRef {
   resize: Size | null;
   /** User-added markup, in fractions of `base` (see lib/annotations.ts for the coordinate convention). */
   annotations: AnnotationObject[];
+  /** New AcroForm fields placed with the form designer (see lib/formDesign.ts); created at export. */
+  designFields?: DesignedField[];
 }
 
 export interface DocState {

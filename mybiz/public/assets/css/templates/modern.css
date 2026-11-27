@@ -1,0 +1,16 @@
+/* Modern — split hero: text left, large rounded image right. */
+.tpl-modern .hero { padding: 32px 0; }
+.tpl-modern .hero-inner { display: grid; gap: 20px; }
+.tpl-modern .hero-media { padding: 0 16px; max-width: 1080px; margin: 0 auto 20px; }
+.tpl-modern .hero-media img { aspect-ratio: 16/9; border-radius: calc(var(--radius) * 1.5); box-shadow: var(--shadow); }
+.tpl-modern .hero-logo { width: 72px; height: 72px; }
+@media (min-width: 860px) {
+  .tpl-modern .hero:has(.hero-media) { display: grid; grid-template-columns: 1fr 1fr; align-items: center; max-width: 1080px; margin: 0 auto; padding: 56px 16px; }
+  .tpl-modern .hero:has(.hero-media) .hero-media { order: 2; padding: 0; margin: 0; }
+  .tpl-modern .hero:has(.hero-media) .hero-inner { order: 1; padding: 0 32px 0 0; }
+  .tpl-modern .hero-media img { aspect-ratio: 4/3; }
+}
+.tpl-modern .card { box-shadow: none; }
+.tpl-modern .card:hover { box-shadow: var(--shadow); }
+.tpl-modern .sec-title { position: relative; padding-bottom: 10px; }
+.tpl-modern .sec-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 4px; border-radius: 4px; background: var(--primary); }

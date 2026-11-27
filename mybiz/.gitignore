@@ -1,0 +1,10 @@
+.env
+/storage/cache/*
+/storage/logs/*
+/public/uploads/*
+!/storage/cache/.gitkeep
+!/storage/logs/.gitkeep
+!/public/uploads/.gitkeep
+
+!/public/uploads/.htaccess
+/docker/extra-ca/*.crt

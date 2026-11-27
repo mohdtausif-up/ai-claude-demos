@@ -1,0 +1,14 @@
+/* Stadium — scoreboard header, big numerals, badges. For clubs, leagues and events. */
+.tpl-stadium .topbar { background: #0b0f14; border-color: #1f2937; }
+.tpl-stadium .topbar .brand, .tpl-stadium .anchors a { color: #e5e7eb; }
+.tpl-stadium .anchors a.is-active, .tpl-stadium .anchors a:hover { background: var(--primary); color: var(--primary-ink); }
+.tpl-stadium .hero { background: #0b0f14; color: #f9fafb; min-height: 48vh; display: flex; align-items: flex-end; padding: 0; }
+.tpl-stadium .hero-media { position: absolute; inset: 0; opacity: .45; }
+.tpl-stadium .hero-inner { position: relative; padding: 48px 16px 32px; width: 100%; }
+.tpl-stadium .hero h1 { font-size: clamp(40px, 10vw, 84px); font-weight: 900; text-transform: uppercase; font-style: italic; letter-spacing: -.02em; }
+.tpl-stadium .tagline { color: #d1d5db; }
+.tpl-stadium .hero-logo { border-color: var(--primary); }
+.tpl-stadium .sec-title { text-transform: uppercase; font-weight: 900; font-style: italic; border-left: 8px solid var(--primary); padding-left: 12px; }
+.tpl-stadium .fixture-score { font-size: 40px; }
+.tpl-stadium .card { border-radius: 4px; border-top: 4px solid var(--primary); }
+.tpl-stadium .person-badge { font-size: 22px; font-weight: 900; }

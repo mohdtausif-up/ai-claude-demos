@@ -1,0 +1,44 @@
+{
+  "key": "catalog",
+  "name": "Catalog",
+  "icon": "tag",
+  "description": "Menu, products, rooms or services with categories, prices, photos and tags.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "items": 10, "categories": 3 },
+  "limit_labels": { "items": "items", "categories": "categories" },
+  "sort": 10,
+  "collections": {
+    "catalog_categories": {
+      "label": "Categories",
+      "limit": "categories",
+      "title_field": "name",
+      "fields": [
+        { "name": "name", "type": "text", "label": "Category name", "required": true, "max": 100 }
+      ]
+    },
+    "catalog_items": {
+      "label": "Items",
+      "limit": "items",
+      "title_field": "title",
+      "subtitle_field": "price",
+      "image_field": "media_id",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Name", "required": true, "max": 150 },
+        { "name": "category_id", "type": "ref", "label": "Category", "source": "catalog_categories", "source_label": "name" },
+        { "name": "price", "type": "number", "label": "Price" },
+        { "name": "description", "type": "textarea", "label": "Description", "max": 1000 },
+        { "name": "media_id", "type": "image", "label": "Photo" },
+        { "name": "tags", "type": "tags", "label": "Tags", "options": [
+          { "value": "veg", "label": "Veg" },
+          { "value": "nonveg", "label": "Non-veg" },
+          { "value": "spicy", "label": "Spicy" },
+          { "value": "new", "label": "New" },
+          { "value": "bestseller", "label": "Bestseller" },
+          { "value": "recommended", "label": "Recommended" }
+        ] },
+        { "name": "is_available", "type": "bool", "label": "Available / in stock", "default": true }
+      ]
+    }
+  }
+}

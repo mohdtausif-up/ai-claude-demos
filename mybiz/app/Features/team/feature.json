@@ -1,0 +1,29 @@
+{
+  "key": "team",
+  "name": "Team / Staff / Players",
+  "icon": "home",
+  "description": "Profiles with photo, role, bio and social links — staff, stylists, trainers or your squad.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "members": 5 },
+  "limit_labels": { "members": "profiles" },
+  "sort": 75,
+  "collections": {
+    "team_members": {
+      "label": "People",
+      "limit": "members",
+      "title_field": "name",
+      "subtitle_field": "role",
+      "image_field": "media_id",
+      "fields": [
+        { "name": "name", "type": "text", "label": "Name", "required": true, "max": 100 },
+        { "name": "role", "type": "text", "label": "Role / title", "max": 100 },
+        { "name": "badge", "type": "text", "label": "Badge (e.g. shirt number, “Owner”)", "max": 20 },
+        { "name": "bio", "type": "textarea", "label": "Short bio", "max": 600 },
+        { "name": "media_id", "type": "image", "label": "Photo" },
+        { "name": "instagram", "type": "url", "label": "Instagram" },
+        { "name": "linkedin", "type": "url", "label": "LinkedIn" }
+      ]
+    }
+  }
+}

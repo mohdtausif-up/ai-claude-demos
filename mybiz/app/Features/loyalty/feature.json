@@ -1,0 +1,5 @@
+{
+  "key": "loyalty", "name": "Stamp card", "icon": "badge", "kind": "section", "default_tier": "premium",
+  "description": "A digital loyalty card: customers collect a stamp each visit with today's code from your staff.",
+  "default_limits": {}, "sort": 72
+}

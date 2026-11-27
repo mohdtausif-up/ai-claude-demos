@@ -1,0 +1,6 @@
+{
+  "key": "occasions", "name": "Shop by occasion", "icon": "gift", "kind": "section",
+  "description": "Your bouquets grouped by occasion: birthdays, weddings, Valentine's and more. Uses the occasion tags on your catalog items.",
+  "default_tier": "free", "default_limits": {}, "limit_labels": {},
+  "categories": ["flowers"], "sort": 313
+}

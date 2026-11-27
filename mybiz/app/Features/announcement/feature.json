@@ -1,0 +1,34 @@
+{
+  "key": "announcement",
+  "name": "Announcement banner",
+  "icon": "badge",
+  "description": "A banner or popup at the top of your page — “Closed today”, festival offers, new arrivals. Can be scheduled.",
+  "kind": "capability",
+  "placement": "top",
+  "default_tier": "free",
+  "default_limits": { "items": 3 },
+  "limit_labels": { "items": "scheduled announcements" },
+  "sort": 3,
+  "collections": {
+    "announcements": {
+      "label": "Announcements",
+      "limit": "items",
+      "limit_scope": "active_window",
+      "title_field": "message",
+      "subtitle_field": "ends_at",
+      "fields": [
+        { "name": "message", "type": "text", "label": "Message", "required": true, "max": 280 },
+        { "name": "style", "type": "select", "label": "Style", "options": [
+          { "value": "info", "label": "Info" }, { "value": "warning", "label": "Important (e.g. closed today)" }, { "value": "promo", "label": "Promotion" }
+        ] },
+        { "name": "display", "type": "select", "label": "Show as", "options": [
+          { "value": "banner", "label": "Banner at the top" }, { "value": "popup", "label": "Popup (once per visitor)" }
+        ] },
+        { "name": "link_url", "type": "url", "label": "Link (optional)" },
+        { "name": "link_label", "type": "text", "label": "Link text", "max": 60 },
+        { "name": "starts_at", "type": "datetime", "label": "Show from (optional)" },
+        { "name": "ends_at", "type": "datetime", "label": "Hide after (optional)" }
+      ]
+    }
+  }
+}

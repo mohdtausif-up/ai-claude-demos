@@ -1,0 +1,11 @@
+{
+  "key": "leads",
+  "name": "Enquiry form",
+  "icon": "mail",
+  "description": "A contact / enquiry form. Messages land in your inbox here and by email. Custom fields & CSV export on Premium.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "per_month": 20, "custom_fields": false, "export": false },
+  "limit_labels": { "per_month": "enquiries / month", "custom_fields": "custom form fields", "export": "CSV export" },
+  "sort": 85
+}

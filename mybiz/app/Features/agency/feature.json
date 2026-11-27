@@ -1,0 +1,2 @@
+{ "key": "agency", "name": "Agency view", "icon": "chart", "kind": "capability", "default_tier": "business", "default_limits": {}, "sort": 205,
+  "description": "Manage many client sites from one table with open enquiries, bookings and reviews at a glance." }

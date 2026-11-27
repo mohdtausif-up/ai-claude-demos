@@ -1,0 +1,17 @@
+/* Bold — full-bleed cover with overlaid text, list-style cards, heavy type. */
+.tpl-bold .hero { min-height: 56vh; display: flex; align-items: flex-end; padding: 0; color: var(--text); }
+.tpl-bold .hero:has(.hero-media) { color: #fff; }
+.tpl-bold .hero-media { position: absolute; inset: 0; }
+.tpl-bold .hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05) 20%, rgba(0,0,0,.75)); }
+.tpl-bold .hero-inner { position: relative; padding-top: 48px; padding-bottom: 40px; width: 100%; }
+.tpl-bold .hero h1 { font-size: clamp(36px, 9vw, 72px); text-transform: uppercase; letter-spacing: -.01em; font-weight: 900; }
+.tpl-bold .hero:has(.hero-media) .tagline { color: rgba(255,255,255,.9); }
+.tpl-bold .hero:not(:has(.hero-media)) { background: var(--primary); color: var(--primary-ink); min-height: 40vh; }
+.tpl-bold .hero:not(:has(.hero-media)) .tagline { color: inherit; opacity: .9; }
+.tpl-bold .sec-title { text-transform: uppercase; font-weight: 900; letter-spacing: .02em; }
+@media (min-width: 700px) {
+  .tpl-bold .cards { grid-template-columns: 1fr; }
+  .tpl-bold .cards .card:has(.card-img) { display: grid; grid-template-columns: 240px 1fr; }
+  .tpl-bold .cards .card-img { height: 100%; aspect-ratio: auto; }
+}
+.tpl-bold .card { border-width: 0 0 0 4px; border-color: var(--primary); }

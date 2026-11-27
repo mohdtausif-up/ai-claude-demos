@@ -1,0 +1,15 @@
+{
+  "key": "qr_table_menu", "name": "Table QR menu codes", "icon": "qr", "kind": "section",
+  "description": "One QR code or link per table. Guests who scan it see their table number and jump straight to the menu.",
+  "default_tier": "premium", "default_limits": { "tables": 0 }, "limit_labels": { "tables": "tables" },
+  "categories": ["restaurant"], "sort": 300,
+  "collections": {
+    "menu_tables": {
+      "label": "Tables", "limit": "tables", "title_field": "label", "subtitle_field": "code",
+      "fields": [
+        { "name": "label", "type": "text", "label": "Table name (e.g. Table 5, Terrace A)", "required": true, "max": 40 },
+        { "name": "code", "type": "text", "label": "Code used in the link (optional; defaults to the name)", "max": 40 }
+      ]
+    }
+  }
+}

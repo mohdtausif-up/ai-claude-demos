@@ -1,23 +1,104 @@
 import { useState } from 'react';
 import type { DesignSettings, DesignPageSelector, DesignPosition } from '../../lib/design';
+import { deletePreset, listPresets, savePreset } from '../../lib/presets';
 
 interface Props {
   settings: DesignSettings;
   onCancel: () => void;
   onConfirm: (settings: DesignSettings) => void;
+  /** Dialog heading and confirm button text; the batch tool reuses this dialog. */
+  title?: string;
+  subtitle?: string;
+  confirmLabel?: string;
 }
 
 const POSITIONS: DesignPosition[] = ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right'];
 
 /** Document-wide watermark/page-number/header-footer/background settings — applied to every export. */
-export default function DesignDialog({ settings, onCancel, onConfirm }: Props) {
+export default function DesignDialog({
+  settings,
+  onCancel,
+  onConfirm,
+  title = 'Design',
+  subtitle = 'Applied to the whole document whenever you download the PDF.',
+  confirmLabel = 'Apply',
+}: Props) {
   const [draft, setDraft] = useState<DesignSettings>(settings);
+  const [presets, setPresets] = useState(() => listPresets());
+  const [presetName, setPresetName] = useState('');
+  const [selectedPreset, setSelectedPreset] = useState('');
+  const [presetNote, setPresetNote] = useState('');
+
+  const saveCurrentPreset = () => {
+    const ok = savePreset(presetName, draft);
+    setPresetNote(ok ? `Saved "${presetName.trim()}".` : 'Could not save — enter a name (and make sure browser storage is allowed).');
+    if (ok) {
+      setPresets(listPresets());
+      setSelectedPreset(presetName.trim());
+      setPresetName('');
+    }
+  };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onKeyDown={(e) => e.key === 'Escape' && onCancel()}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          e.stopPropagation(); // don't also close a parent dialog (the batch dialog hosts this one)
+          onCancel();
+        }
+      }}>
       <div className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-5 shadow-xl">
-        <h2 className="text-lg font-semibold text-slate-900">Design</h2>
-        <p className="mt-1 text-xs text-slate-500">Applied to the whole document whenever you download the PDF.</p>
+        <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+        <p className="mt-1 text-xs text-slate-500">{subtitle}</p>
+
+        <div className="mt-3 rounded-lg bg-slate-50 p-2 text-sm" data-testid="design-presets">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-slate-600">Presets</span>
+            <select
+              aria-label="Saved presets"
+              value={selectedPreset}
+              onChange={(e) => {
+                setSelectedPreset(e.target.value);
+                const preset = presets.find((p) => p.name === e.target.value);
+                if (preset) setDraft(preset.settings);
+              }}
+              className="rounded border border-slate-200 px-1.5 py-1"
+            >
+              <option value="">{presets.length ? 'Load a saved preset…' : 'No saved presets yet'}</option>
+              {presets.map((p) => (
+                <option key={p.name} value={p.name}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+            {selectedPreset && (
+              <button
+                type="button"
+                onClick={() => {
+                  deletePreset(selectedPreset);
+                  setPresets(listPresets());
+                  setSelectedPreset('');
+                  setPresetNote('Preset deleted.');
+                }}
+                className="rounded px-1.5 py-1 text-xs text-red-600 hover:bg-red-50"
+              >
+                Delete
+              </button>
+            )}
+          </div>
+          <div className="mt-2 flex items-center gap-2">
+            <input
+              value={presetName}
+              onChange={(e) => setPresetName(e.target.value)}
+              placeholder="Name to save these settings as"
+              aria-label="Preset name"
+              className="min-w-0 flex-1 rounded border border-slate-200 px-2 py-1"
+            />
+            <button type="button" onClick={saveCurrentPreset} disabled={!presetName.trim()} className="rounded bg-slate-200 px-2 py-1 text-xs font-medium text-slate-800 hover:bg-slate-300 disabled:opacity-50">
+              Save preset
+            </button>
+          </div>
+          {presetNote && <p className="mt-1 text-xs text-slate-500">{presetNote}</p>}
+        </div>
 
         <Section title="Watermark" enabled={draft.watermark.enabled} onToggle={(enabled) => setDraft({ ...draft, watermark: { ...draft.watermark, enabled } })}>
           <TextField label="Text" value={draft.watermark.text} onChange={(text) => setDraft({ ...draft, watermark: { ...draft.watermark, text } })} />
@@ -86,7 +167,7 @@ export default function DesignDialog({ settings, onCancel, onConfirm }: Props) {
             Cancel
           </button>
           <button type="button" onClick={() => onConfirm(draft)} className="rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700">
-            Apply
+            {confirmLabel}
           </button>
         </div>
       </div>

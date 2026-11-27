@@ -1,0 +1,96 @@
+name: bizpage
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: bizpage-app
+    ports:
+      - "${APP_PORT:-8080}:80"
+    env_file: .env
+    environment:
+      # Dev AI (AI_PROVIDER=ollama): the local Ollama container. Unused when AI_PROVIDER=gemini.
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Local LLM for development (profile "ai"). Enable with COMPOSE_PROFILES=ai in .env (dev default).
+  # Production leaves the profile off and uses Gemini (AI_PROVIDER=gemini, GEMINI_API_KEY).
+  ollama:
+    image: ollama/ollama:latest
+    container_name: bizpage-ollama
+    ports:
+      - "${OLLAMA_PORT_HOST:-11434}:11434"
+    volumes:
+      - ollama:/root/.ollama
+      # Extra CA certificates (*.crt, PEM), e.g. a corporate TLS proxy root. Installed at startup.
+      - ./docker/extra-ca:/usr/local/share/ca-certificates/extra:ro
+    entrypoint: ["/bin/sh", "-c", "update-ca-certificates >/dev/null 2>&1; exec /bin/ollama serve"]
+    restart: unless-stopped
+    profiles: ["ai"]
+
+  # One-shot: waits for the Ollama server, then pulls the dev model (OLLAMA_MODEL).
+  ollama-pull:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+    entrypoint: ["/bin/sh", "-c", "until ollama list >/dev/null 2>&1; do sleep 2; done; ollama pull \"$$OLLAMA_MODEL\""]
+    depends_on:
+      - ollama
+    restart: "no"
+    profiles: ["ai"]
+
+  db:
+    image: mysql:8.0
+    container_name: bizpage-db
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-bizpage}
+      MYSQL_USER: ${DB_USER:-bizpage}
+      MYSQL_PASSWORD: ${DB_PASS:-bizpage}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-rootsecret}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "${DB_PORT_HOST:-3307}:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASS:-rootsecret}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  edge:
+    image: caddy:2
+    container_name: bizpage-edge
+    environment:
+      PLATFORM_HOST: ${PLATFORM_HOST:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on:
+      - app
+    profiles: ["edge"]
+
+  adminer:
+    image: adminer:4
+    container_name: bizpage-adminer
+    ports:
+      - "${ADMINER_PORT:-8081}:8080"
+    depends_on:
+      - db
+    profiles: ["tools"]
+
+volumes:
+  dbdata:
+  caddydata:
+  ollama:

@@ -14,3 +14,16 @@ export function pdfjsAssetUrl(dir: string): string {
 }
 
 export { pdfjs };
+
+/** Opens raw PDF bytes in pdf.js with this app's asset paths. The caller must destroy() the returned task. */
+export function openPdfBytes(bytes: Uint8Array): pdfjs.PDFDocumentLoadingTask {
+  return pdfjs.getDocument({
+    // pdf.js takes ownership of (detaches) the buffer it's given, so pass a copy.
+    data: bytes.slice(),
+    cMapUrl: pdfjsAssetUrl('cmaps'),
+    cMapPacked: true,
+    standardFontDataUrl: pdfjsAssetUrl('standard_fonts'),
+    wasmUrl: pdfjsAssetUrl('wasm'),
+    iccUrl: pdfjsAssetUrl('iccs'),
+  });
+}

@@ -1,0 +1,2 @@
+{ "key": "scheduler", "name": "Scheduled publishing", "icon": "calendar", "kind": "capability", "default_tier": "premium", "default_limits": {}, "sort": 170,
+  "description": "Schedule when each section appears or disappears — seasonal menus, festival pages, match-day sections." }

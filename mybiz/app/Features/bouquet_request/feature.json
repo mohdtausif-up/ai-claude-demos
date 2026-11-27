@@ -1,0 +1,6 @@
+{
+  "key": "bouquet_request", "name": "Custom bouquet requests", "icon": "send", "kind": "section",
+  "description": "Customers describe the bouquet they want (occasion, budget, date) and you reply with a quote.",
+  "default_tier": "premium", "default_limits": { "per_month": 0 }, "limit_labels": { "per_month": "requests / month" },
+  "categories": ["flowers"], "sort": 314
+}

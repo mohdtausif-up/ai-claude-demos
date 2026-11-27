@@ -1,0 +1,3 @@
+{ "key": "web_push", "name": "Push alerts", "icon": "bell", "kind": "capability", "default_tier": "business", "default_limits": { "daily_sends": 1 },
+  "limit_labels": { "daily_sends": "push sends / day" }, "sort": 247,
+  "description": "Visitors who opt in get a device notification when you publish an offer or event." }

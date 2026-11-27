@@ -1,0 +1,11 @@
+{
+  "key": "hours",
+  "name": "Opening Hours",
+  "icon": "clock",
+  "description": "Weekly hours with a live Open / Closed badge. Holiday & special days on Premium.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "special_days": false },
+  "limit_labels": { "special_days": "holiday & special-day hours" },
+  "sort": 20
+}

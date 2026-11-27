@@ -7,11 +7,14 @@ import { pagesNeedingTrueRedact } from '../../lib/annotations';
 import { DEFAULT_DESIGN_SETTINGS } from '../../lib/design';
 import { downloadFile, baseName, readFileBytes } from '../../lib/download';
 import { isCancelled, PdfError, toUserMessage } from '../../lib/errors';
-import { buildInWorker, inspectInWorker, type JobHandle } from '../../lib/jobs';
+import { buildInWorker, inspectInWorker, repairInWorker, type JobHandle } from '../../lib/jobs';
 import { newId, pageRefsForSource, type PageRef, type SourceDoc, type SourcePageInfo } from '../../lib/pageModel';
+import { imagesToPdf } from '../../lib/imagesToPdf';
+import { imageFileToEmbeddable } from '../../lib/pdfConvert';
 import { closeAllPdfJsDocs, openPdfJsDoc } from '../../lib/pdfRender';
 import { decryptPdf } from '../../lib/qpdfClient';
 import { applyTrueRedactions } from '../../lib/trueRedact';
+import { discardDraft } from '../autosave';
 import { useDocumentStore } from '../../store/documentStore';
 import { useUiStore } from '../../store/uiStore';
 import type { Command } from '../../store/history';
@@ -44,7 +47,7 @@ export function runCommand(command: Command): boolean {
 }
 
 /** Runs a background job with the global progress overlay and cancel button. */
-async function withJob<T>(label: string, start: (onProgress: (v: number, label?: string) => void) => JobHandle<T>): Promise<T> {
+export async function withJob<T>(label: string, start: (onProgress: (v: number, label?: string) => void) => JobHandle<T>): Promise<T> {
   let handle: JobHandle<T> | null = null;
   ui().setJob({ label, progress: null, cancel: () => handle?.cancel() });
   try {
@@ -57,6 +60,15 @@ async function withJob<T>(label: string, start: (onProgress: (v: number, label?:
 
 function isPdfFile(file: File): boolean {
   return file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+}
+
+export function isImageFile(file: File): boolean {
+  return file.type.startsWith('image/') || /\.(jpe?g|png|gif|webp|bmp)$/i.test(file.name);
+}
+
+/** JPG/PNG (and other browser-decodable images) → a one-page PDF, which then opens like any other file. */
+async function imageToPdfBytes(file: File): Promise<Uint8Array> {
+  return imagesToPdf([await imageFileToEmbeddable(file)]);
 }
 
 /**
@@ -90,14 +102,37 @@ async function unlockEncrypted(bytes: Uint8Array, fileName: string): Promise<Uin
 }
 
 /**
+ * A file pdf-lib couldn't parse may still be recoverable: ask, then rewrite it
+ * through the repair routine (lib/repair.ts). Returns the repaired bytes,
+ * or null if the user declined or the file is beyond repair.
+ */
+async function offerRepair(bytes: Uint8Array, fileName: string): Promise<Uint8Array | null> {
+  const ok = await ui().askConfirm({
+    title: `"${fileName}" looks damaged`,
+    message: "This PDF couldn't be read as-is. Try to repair it? Repair is best-effort — pages or objects that are too badly damaged may be lost.",
+    confirmLabel: 'Try to repair',
+  });
+  if (!ok) return null;
+  try {
+    const repaired = await withJob(`Repairing ${fileName}`, (p) => repairInWorker(bytes, p));
+    ui().toast('info', `Repaired ${fileName} as far as possible.`);
+    return repaired;
+  } catch (err) {
+    reportError(err);
+    return null;
+  }
+}
+
+/**
  * Reads, validates (pdf-lib in a worker + pdf.js) and returns the given files
  * as sources. Bad files are reported individually; the rest still load.
  */
 export async function loadSources(files: File[]): Promise<SourceDoc[]> {
   const sources: SourceDoc[] = [];
   for (const [i, file] of files.entries()) {
-    if (!isPdfFile(file)) {
-      ui().toast('error', `${file.name} is not a PDF file.`);
+    const isImage = !isPdfFile(file) && isImageFile(file);
+    if (!isPdfFile(file) && !isImage) {
+      ui().toast('error', `${file.name} is not a PDF or image file.`);
       continue;
     }
     if (file.size === 0) {
@@ -114,21 +149,30 @@ export async function loadSources(files: File[]): Promise<SourceDoc[]> {
     }
     try {
       const counter = files.length > 1 ? ` (${i + 1} of ${files.length})` : '';
-      let bytes = await readFileBytes(file);
+      const name = isImage ? `${file.name.replace(/\.[^.]+$/, '')}.pdf` : file.name;
+      let bytes = isImage ? await imageToPdfBytes(file) : await readFileBytes(file);
       let pages: SourcePageInfo[];
       try {
-        pages = await withJob(`Opening ${file.name}${counter}`, (p) => inspectInWorker(bytes, file.name, p));
+        pages = await withJob(`Opening ${name}${counter}`, (p) => inspectInWorker(bytes, name, p));
       } catch (err) {
-        if (!(err instanceof PdfError) || err.code !== 'encrypted') throw err;
-        const unlocked = await unlockEncrypted(bytes, file.name);
-        if (!unlocked) {
-          ui().toast('info', `Skipped ${file.name} (no password entered).`);
-          continue;
+        if (err instanceof PdfError && err.code === 'corrupt') {
+          const repaired = await offerRepair(bytes, name);
+          if (!repaired) throw err;
+          bytes = repaired;
+          pages = await withJob(`Opening ${name}${counter}`, (p) => inspectInWorker(bytes, name, p));
+        } else if (err instanceof PdfError && err.code === 'encrypted') {
+          const unlocked = await unlockEncrypted(bytes, name);
+          if (!unlocked) {
+            ui().toast('info', `Skipped ${name} (no password entered).`);
+            continue;
+          }
+          bytes = unlocked;
+          pages = await withJob(`Opening ${name}${counter}`, (p) => inspectInWorker(bytes, name, p));
+        } else {
+          throw err;
         }
-        bytes = unlocked;
-        pages = await withJob(`Opening ${file.name}${counter}`, (p) => inspectInWorker(bytes, file.name, p));
       }
-      const source: SourceDoc = { id: newId('src'), name: file.name, bytes, pages };
+      const source: SourceDoc = { id: newId('src'), name, bytes, pages };
       // Make sure pdf.js can display it too, so failures surface now, not as blank pages.
       await openPdfJsDoc(source);
       sources.push(source);
@@ -260,6 +304,7 @@ export async function exportDocument(): Promise<boolean> {
   try {
     const bytes = await buildFinalDocumentBytes(outputName);
     downloadFile({ name: outputName, bytes, mime: 'application/pdf' });
+    void discardDraft(); // the work is saved to disk now; don't keep a second copy in the browser
     return true;
   } catch (err) {
     reportError(err);
@@ -308,5 +353,6 @@ export async function closeDocument(): Promise<void> {
   }
   docStore().close();
   ui().reset();
+  void discardDraft(); // closing is an explicit "I'm done" (confirmed above if there were unsaved edits)
   await closeAllPdfJsDocs();
 }

@@ -1,0 +1,11 @@
+{
+  "key": "testimonials",
+  "name": "Testimonials highlight",
+  "icon": "star",
+  "description": "Pin your best reviews into a highlighted carousel near the top of your page.",
+  "kind": "section",
+  "default_tier": "premium",
+  "default_limits": { "items": 0 },
+  "limit_labels": { "items": "pinned testimonials" },
+  "sort": 55
+}

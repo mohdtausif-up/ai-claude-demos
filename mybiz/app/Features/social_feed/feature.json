@@ -1,0 +1,11 @@
+{
+  "key": "social_feed",
+  "name": "Social feed",
+  "icon": "instagram",
+  "description": "Show your Facebook page timeline and selected Instagram posts — loaded only when the visitor taps.",
+  "kind": "section",
+  "default_tier": "premium",
+  "default_limits": { "posts": 0 },
+  "limit_labels": { "posts": "embedded Instagram posts" },
+  "sort": 58
+}

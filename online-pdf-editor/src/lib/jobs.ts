@@ -3,6 +3,9 @@ import { PdfError } from './errors';
 import type { FieldValue } from './formFields';
 import type { JobRequest, JobResponse, JobResult, OutputFile } from './jobTypes';
 import type { PageRef, SourceDoc, SourcePageInfo } from './pageModel';
+import type { BatchSpec } from './batch';
+import type { OcrWord } from './ocrText';
+import type { CompressOptions, CompressStats, ExtractedImage } from './pdfImage';
 
 export interface JobHandle<T> {
   promise: Promise<T>;
@@ -81,4 +84,42 @@ export function buildInWorker(
     cancel: job.cancel,
     promise: job.promise.then((r) => (r.kind === 'files' ? r.files : Promise.reject(new Error('bad result')))),
   };
+}
+
+function expectKind<K extends JobResult['kind']>(kind: K, result: JobResult): Extract<JobResult, { kind: K }> {
+  if (result.kind !== kind) throw new Error('bad result');
+  return result as Extract<JobResult, { kind: K }>;
+}
+
+function mapJob<T, U>(job: JobHandle<T>, fn: (value: T) => U): JobHandle<U> {
+  return { cancel: job.cancel, promise: job.promise.then(fn) };
+}
+
+export function embedOcrInWorker(bytes: Uint8Array, wordsByPage: Record<number, OcrWord[]>, onProgress?: JobProgress): JobHandle<Uint8Array> {
+  return mapJob(runJob({ type: 'embed-ocr', bytes, wordsByPage }, onProgress), (r) => expectKind('bytes', r).bytes);
+}
+
+export function compressInWorker(
+  bytes: Uint8Array,
+  options: CompressOptions,
+  onProgress?: JobProgress,
+): JobHandle<{ bytes: Uint8Array; stats?: CompressStats }> {
+  return mapJob(runJob({ type: 'compress', bytes, options }, onProgress), (r) => expectKind('bytes', r));
+}
+
+export function extractImagesInWorker(bytes: Uint8Array, onProgress?: JobProgress): JobHandle<{ images: ExtractedImage[]; skipped: number }> {
+  return mapJob(runJob({ type: 'extract-images', bytes }, onProgress), (r) => expectKind('images', r));
+}
+
+export function batchItemInWorker(
+  bytes: Uint8Array,
+  name: string,
+  spec: BatchSpec,
+  onProgress?: JobProgress,
+): JobHandle<{ bytes: Uint8Array; stats?: CompressStats }> {
+  return mapJob(runJob({ type: 'batch-item', bytes, name, spec }, onProgress), (r) => expectKind('bytes', r));
+}
+
+export function repairInWorker(bytes: Uint8Array, onProgress?: JobProgress): JobHandle<Uint8Array> {
+  return mapJob(runJob({ type: 'repair', bytes }, onProgress), (r) => expectKind('bytes', r).bytes);
 }

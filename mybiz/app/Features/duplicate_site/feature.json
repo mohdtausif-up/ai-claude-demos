@@ -1,0 +1,2 @@
+{ "key": "duplicate_site", "name": "Duplicate site", "icon": "home", "kind": "capability", "default_tier": "premium", "default_limits": {}, "sort": 190,
+  "description": "Clone a site with all its content — perfect for a new branch or a seasonal page." }

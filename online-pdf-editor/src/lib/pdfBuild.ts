@@ -8,6 +8,7 @@ import { backgroundApplies, drawBackground, drawDesignOverlays } from './drawDes
 import type { DesignSettings } from './design';
 import { PdfError } from './errors';
 import { drawAnnotations, FontCache, ImageCache } from './flattenAnnotations';
+import { addDesignedFields, type DesignedFieldPage } from './formDesign';
 import { applyFormValues, carryFormWidgets, extractFormFields, reconcileCopiedFormFields, type FieldValue } from './formFields';
 import { fitCentered, fracRectToPdfBox, normalizeRotation, totalRotation } from './geometry';
 import { addPdfAnnotationObjects } from './pdfAnnotObjects';
@@ -182,6 +183,7 @@ export async function buildPdf(
   const fonts = new FontCache(out);
   const images = new ImageCache(out);
   const fileName = opts.outputName ?? '';
+  const designedFieldPages: DesignedFieldPage[] = [];
   for (let i = 0; i < pages.length; i++) {
     const ref = pages[i];
     const needsBackground = backgroundApplies(opts.design, i, pages.length);
@@ -237,6 +239,7 @@ export async function buildPdf(
     // Links/notes stay real PDF annotation objects (not flattened content), so
     // they're added after the transform and independently corrected for it.
     addPdfAnnotationObjects(out, page, ref, originalBox);
+    if (ref.designFields?.length) designedFieldPages.push({ page, ref, originalBox });
     opts.onProgress?.((i + 1) / pages.length);
   }
 
@@ -256,6 +259,9 @@ export async function buildPdf(
       }
     }
   }
+
+  // New fields go in last: existing ones are registered by now, so a name clash is an error, not a silent merge.
+  if (designedFieldPages.length > 0) addDesignedFields(out, designedFieldPages);
 
   try {
     return await out.save({ useObjectStreams: true });

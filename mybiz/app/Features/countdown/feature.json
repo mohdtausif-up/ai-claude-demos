@@ -1,0 +1,26 @@
+{
+  "key": "countdown",
+  "name": "Countdown",
+  "icon": "clock",
+  "description": "A big countdown to your grand opening, sale or match day.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "items": 1 },
+  "limit_labels": { "items": "countdowns" },
+  "sort": 7,
+  "collections": {
+    "countdowns": {
+      "label": "Countdowns",
+      "limit": "items",
+      "title_field": "title",
+      "subtitle_field": "target_at",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Title (e.g. Grand opening)", "required": true, "max": 150 },
+        { "name": "target_at", "type": "datetime", "label": "Counts down to", "required": true },
+        { "name": "message_after", "type": "text", "label": "Message after it ends (e.g. We're open!)", "max": 200 },
+        { "name": "link_url", "type": "url", "label": "Button link (optional)" },
+        { "name": "link_label", "type": "text", "label": "Button text", "max": 60 }
+      ]
+    }
+  }
+}

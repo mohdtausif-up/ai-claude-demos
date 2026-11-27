@@ -1,0 +1,20 @@
+{
+  "key": "league_table", "name": "League table", "icon": "chart", "kind": "section",
+  "description": "Your team's standings. Enter the rows yourself after each round; the table is sorted by points.",
+  "default_tier": "premium", "default_limits": { "rows": 0 }, "limit_labels": { "rows": "table rows" },
+  "categories": ["sports"], "sort": 308,
+  "collections": {
+    "league_rows": {
+      "label": "League rows", "limit": "rows", "title_field": "team", "subtitle_field": "season",
+      "fields": [
+        { "name": "team", "type": "text", "label": "Team", "required": true, "max": 80 },
+        { "name": "season", "type": "text", "label": "Season (e.g. 2026/27)", "required": true, "max": 40 },
+        { "name": "played", "type": "number", "label": "Played", "required": true },
+        { "name": "won", "type": "number", "label": "Won", "required": true },
+        { "name": "drawn", "type": "number", "label": "Drawn", "required": true },
+        { "name": "lost", "type": "number", "label": "Lost", "required": true },
+        { "name": "points", "type": "number", "label": "Points (after any deductions)", "required": true }
+      ]
+    }
+  }
+}

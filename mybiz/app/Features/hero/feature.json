@@ -1,0 +1,11 @@
+{
+  "key": "hero",
+  "name": "Hero & About",
+  "icon": "home",
+  "description": "Logo, cover, tagline, story and social links at the top of your page.",
+  "kind": "section",
+  "is_core": true,
+  "default_tier": "free",
+  "default_limits": {},
+  "sort": 1
+}

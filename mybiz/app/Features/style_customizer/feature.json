@@ -1,0 +1,2 @@
+{ "key": "style_customizer", "name": "Style customiser", "icon": "palette", "kind": "capability", "default_tier": "premium", "default_limits": {}, "sort": 155,
+  "description": "Choose fonts, button shape and corner roundness on top of any theme." }

@@ -1,0 +1,17 @@
+{
+  "key": "blog", "name": "Updates & news", "icon": "menu", "kind": "section", "default_tier": "premium",
+  "description": "Short posts — news, new arrivals, match reports. Pin one to the top; schedule when it appears.",
+  "default_limits": { "posts": 0 }, "limit_labels": { "posts": "posts" }, "sort": 42,
+  "collections": {
+    "posts": {
+      "label": "Posts", "limit": "posts", "title_field": "title", "subtitle_field": "published_at", "image_field": "media_id",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Title", "required": true, "max": 150 },
+        { "name": "body", "type": "textarea", "label": "Text", "required": true, "max": 5000 },
+        { "name": "media_id", "type": "image", "label": "Image" },
+        { "name": "is_pinned", "type": "bool", "label": "Pin to top", "default": false },
+        { "name": "published_at", "type": "datetime", "label": "Publish at (optional — leave empty for now)" }
+      ]
+    }
+  }
+}

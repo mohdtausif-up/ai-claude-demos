@@ -1,0 +1,6 @@
+{
+  "key": "whatsapp_list", "name": "WhatsApp my list", "icon": "chat", "kind": "section",
+  "description": "Shoppers tick the items they want and send the list to your WhatsApp in one tap.",
+  "default_tier": "free", "default_limits": {}, "limit_labels": {},
+  "categories": ["store"], "sort": 312
+}

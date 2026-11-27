@@ -1,0 +1,22 @@
+{
+  "key": "faq",
+  "name": "FAQ",
+  "icon": "chat",
+  "description": "Answer common questions once. Shown as an accordion and marked up for Google (FAQ rich results).",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "items": 10 },
+  "limit_labels": { "items": "questions" },
+  "sort": 70,
+  "collections": {
+    "faqs": {
+      "label": "Questions",
+      "limit": "items",
+      "title_field": "question",
+      "fields": [
+        { "name": "question", "type": "text", "label": "Question", "required": true, "max": 255 },
+        { "name": "answer", "type": "textarea", "label": "Answer", "required": true, "max": 2000 }
+      ]
+    }
+  }
+}

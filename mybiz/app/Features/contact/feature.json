@@ -1,0 +1,28 @@
+{
+  "key": "contact",
+  "name": "Contact & Locations",
+  "icon": "pin",
+  "description": "Map, phone, email, WhatsApp and directions. Multiple branches on Premium.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "locations": 1 },
+  "limit_labels": { "locations": "locations" },
+  "sort": 90,
+  "collections": {
+    "locations": {
+      "label": "Locations",
+      "limit": "locations",
+      "title_field": "label",
+      "subtitle_field": "address",
+      "fields": [
+        { "name": "label", "type": "text", "label": "Name (e.g. Main branch)", "max": 100 },
+        { "name": "address", "type": "textarea", "label": "Address", "max": 500 },
+        { "name": "phone", "type": "tel", "label": "Phone", "max": 40 },
+        { "name": "whatsapp", "type": "tel", "label": "WhatsApp number (with country code)", "max": 40 },
+        { "name": "email", "type": "email", "label": "Email" },
+        { "name": "lat", "type": "decimal", "label": "Latitude (optional, for exact map pin)" },
+        { "name": "lng", "type": "decimal", "label": "Longitude" }
+      ]
+    }
+  }
+}

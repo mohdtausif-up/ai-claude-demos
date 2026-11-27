@@ -1,0 +1,23 @@
+{
+  "key": "nearby", "name": "Nearby attractions", "icon": "pin", "kind": "section",
+  "description": "Places guests should see near you, with distance and travel time.",
+  "default_tier": "free", "default_limits": { "places": 5 }, "limit_labels": { "places": "places" },
+  "categories": ["hotel", "restaurant"], "sort": 307,
+  "collections": {
+    "nearby_places": {
+      "label": "Nearby places", "limit": "places", "title_field": "name", "subtitle_field": "distance",
+      "fields": [
+        { "name": "name", "type": "text", "label": "Place name", "required": true, "max": 100 },
+        { "name": "kind", "type": "select", "label": "Type", "options": [
+          { "value": "food", "label": "Food & drink" }, { "value": "temple", "label": "Temples & worship" },
+          { "value": "museum", "label": "Museums & sights" }, { "value": "beach", "label": "Beaches & nature" },
+          { "value": "shopping", "label": "Shopping" }, { "value": "transport", "label": "Transport" },
+          { "value": "park", "label": "Parks" }, { "value": "other", "label": "Other" }
+        ] },
+        { "name": "distance", "type": "text", "label": "Distance (e.g. 1.2 km)", "max": 40 },
+        { "name": "travel_time", "type": "text", "label": "Travel time (e.g. 10 min by cab)", "max": 40 },
+        { "name": "note", "type": "text", "label": "Short note", "max": 200 }
+      ]
+    }
+  }
+}

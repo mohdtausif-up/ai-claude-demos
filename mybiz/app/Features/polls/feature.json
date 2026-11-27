@@ -1,0 +1,15 @@
+{
+  "key": "polls", "name": "Polls", "icon": "chart", "kind": "section", "default_tier": "premium",
+  "description": "Quick votes — “Pick our next dish”, “Player of the match”. One vote per visitor, live results.",
+  "default_limits": { "polls": 0 }, "limit_labels": { "polls": "active polls" }, "sort": 68,
+  "collections": {
+    "polls": {
+      "label": "Polls", "limit": "polls", "limit_scope": "active_window", "title_field": "question", "subtitle_field": "ends_at",
+      "fields": [
+        { "name": "question", "type": "text", "label": "Question", "required": true, "max": 200 },
+        { "name": "options", "type": "textarea", "label": "Options — one per line (2 to 6)", "required": true, "max": 600 },
+        { "name": "ends_at", "type": "datetime", "label": "Voting closes (optional)" }
+      ]
+    }
+  }
+}

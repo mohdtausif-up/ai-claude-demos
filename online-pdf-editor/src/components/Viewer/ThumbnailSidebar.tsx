@@ -1,4 +1,4 @@
-import { useState, type DragEvent, type MouseEvent } from 'react';
+import { useState, type DragEvent, type KeyboardEvent, type MouseEvent } from 'react';
 import type { PageRef } from '../../lib/pageModel';
 import { useDocumentStore } from '../../store/documentStore';
 import { useUiStore } from '../../store/uiStore';
@@ -43,6 +43,22 @@ export default function ThumbnailSidebar() {
       setSelection([page.id], page.id);
     }
     goToPage(page.id, false);
+  };
+
+  /** Keyboard: arrows move between thumbnails; Alt+arrows move the page itself (the drag-and-drop alternative). */
+  const onThumbKey = (e: KeyboardEvent<HTMLButtonElement>, page: PageRef, index: number) => {
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    const down = e.key === 'ArrowDown';
+    if (e.altKey) {
+      const target = down ? index + 1 : index - 1;
+      if (target < 0 || target >= pages.length) return;
+      // movePages inserts before the given page (null = at the end).
+      runCommand(movePages([page.id], down ? (pages[index + 2]?.id ?? null) : pages[index - 1].id));
+      return;
+    }
+    const sibling = (e.currentTarget.closest('li')?.[down ? 'nextElementSibling' : 'previousElementSibling'] as HTMLElement | null)?.querySelector('button');
+    sibling?.focus();
   };
 
   const selectionOrSelf = (id: string) => (selection.includes(id) ? selection : [id]);
@@ -123,8 +139,10 @@ export default function ThumbnailSidebar() {
                 if (!selection.includes(page.id)) setSelection([page.id], page.id);
                 setMenu({ x: e.clientX, y: e.clientY, pageId: page.id });
               }}
-              aria-current={page.id === currentPageId}
-              aria-selected={selection.includes(page.id)}
+              aria-label={`Page ${i + 1}`}
+              aria-current={page.id === currentPageId ? 'page' : undefined}
+              aria-pressed={selection.includes(page.id)}
+              onKeyDown={(e) => onThumbKey(e, page, i)}
               className={`flex w-full flex-col items-center gap-1 rounded-lg p-1.5 outline-none ${
                 selection.includes(page.id) ? 'bg-blue-100 ring-2 ring-blue-500' : 'hover:bg-slate-200'
               } ${dragIds?.includes(page.id) ? 'opacity-40' : ''}`}

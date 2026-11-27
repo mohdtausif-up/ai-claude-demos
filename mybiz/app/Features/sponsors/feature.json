@@ -1,0 +1,17 @@
+{
+  "key": "sponsors", "name": "Sponsors & partners", "icon": "badge", "kind": "section", "default_tier": "premium",
+  "description": "A sponsors wall with logos and links, grouped by tier — clubs can sell these spots.",
+  "default_limits": { "sponsors": 0 }, "limit_labels": { "sponsors": "sponsor logos" }, "sort": 78,
+  "collections": {
+    "sponsors": {
+      "label": "Sponsors", "limit": "sponsors", "title_field": "name", "subtitle_field": "tier", "image_field": "media_id",
+      "fields": [
+        { "name": "name", "type": "text", "label": "Sponsor name", "required": true, "max": 120 },
+        { "name": "media_id", "type": "image", "label": "Logo" },
+        { "name": "url", "type": "url", "label": "Website" },
+        { "name": "tier", "type": "select", "label": "Tier", "default": "partner", "options": [
+          { "value": "gold", "label": "Gold" }, { "value": "silver", "label": "Silver" }, { "value": "bronze", "label": "Bronze" }, { "value": "partner", "label": "Partner" } ] }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+/* Magazine — editorial: huge headline, asymmetric image grid, drop-cap about text. */
+.tpl-magazine .hero { padding: 40px 0; }
+.tpl-magazine .hero h1 { font-family: var(--font-head); font-size: clamp(40px, 10vw, 96px); line-height: .95; letter-spacing: -.03em; }
+.tpl-magazine .hero-media { max-width: 1080px; margin: 0 auto 24px; padding: 0 16px; }
+.tpl-magazine .hero-media img { aspect-ratio: 21/9; }
+@media (min-width: 860px) {
+  .tpl-magazine .hero:has(.hero-media) { display: grid; grid-template-columns: 1.1fr .9fr; max-width: 1080px; margin: 0 auto; padding: 48px 16px; gap: 32px; align-items: end; }
+  .tpl-magazine .hero:has(.hero-media) .hero-media { order: 2; margin: 0; padding: 0; }
+  .tpl-magazine .hero:has(.hero-media) .hero-media img { aspect-ratio: 3/4; }
+  .tpl-magazine .cards { grid-template-columns: 2fr 1fr 1fr; }
+  .tpl-magazine .cards > .card:first-child { grid-row: span 2; }
+  .tpl-magazine .cards > .card:first-child .card-img { aspect-ratio: 3/4; }
+}
+.tpl-magazine .about-text::first-letter { float: left; font-family: var(--font-head); font-size: 3.6em; line-height: .8; padding: 6px 8px 0 0; color: var(--primary); }
+.tpl-magazine .sec-title { font-family: var(--font-head); border-top: 3px solid var(--text); padding-top: 10px; }
+.tpl-magazine .card { box-shadow: none; border-radius: 0; }

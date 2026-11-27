@@ -1,0 +1,2 @@
+{ "key": "share_cards", "name": "Share-card generator", "icon": "image", "kind": "capability", "default_tier": "premium", "default_limits": {}, "sort": 180,
+  "description": "Turn offers, events and menu items into ready-to-post Instagram and WhatsApp-status images." }

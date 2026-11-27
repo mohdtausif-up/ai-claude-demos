@@ -1,0 +1,39 @@
+{
+  "key": "property_listings", "name": "Property listings", "icon": "home", "kind": "section", "default_tier": "premium",
+  "description": "Listings for sale or rent: price, area, bedrooms, status and photos, with an enquiry form on each listing.",
+  "default_limits": { "listings": 0 }, "limit_labels": { "listings": "listings" },
+  "categories": ["freelancer"], "sort": 88,
+  "collections": {
+    "property_listings": {
+      "label": "Property listings", "limit": "listings", "title_field": "title", "subtitle_field": "location", "image_field": "cover_media_id",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Title (e.g. 2 BHK near the lake)", "required": true, "max": 120 },
+        { "name": "listing_type", "type": "select", "label": "Listing type", "options": [
+          { "value": "sale", "label": "For sale" },
+          { "value": "rent", "label": "For rent" }
+        ] },
+        { "name": "price", "type": "decimal", "label": "Price (leave empty for price on request)" },
+        { "name": "price_note", "type": "text", "label": "Price note (e.g. per month + maintenance)", "max": 80 },
+        { "name": "area", "type": "text", "label": "Area (e.g. 1,200 sq ft)", "max": 40 },
+        { "name": "bedrooms", "type": "number", "label": "Bedrooms" },
+        { "name": "location", "type": "text", "label": "Location", "max": 120 },
+        { "name": "status", "type": "select", "label": "Status", "options": [
+          { "value": "available", "label": "Available" },
+          { "value": "under_offer", "label": "Under offer" },
+          { "value": "sold", "label": "Sold" },
+          { "value": "let", "label": "Let" }
+        ] },
+        { "name": "description", "type": "textarea", "label": "Description", "max": 2000 },
+        { "name": "cover_media_id", "type": "image", "label": "Cover photo" }
+      ]
+    },
+    "property_photos": {
+      "label": "Listing photos", "title_field": "caption", "image_field": "media_id",
+      "fields": [
+        { "name": "property_id", "type": "ref", "label": "Listing", "required": true, "source": "property_listings", "source_label": "title" },
+        { "name": "media_id", "type": "image", "label": "Photo", "required": true },
+        { "name": "caption", "type": "text", "label": "Caption", "max": 190 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{ "key": "insights", "name": "Weekly insights email", "icon": "chart", "kind": "capability", "default_tier": "premium", "default_limits": {}, "sort": 230,
+  "description": "A Monday email with your views, customer taps and three tips to grow." }

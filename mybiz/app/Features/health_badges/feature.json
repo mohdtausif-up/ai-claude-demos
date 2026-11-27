@@ -1,0 +1,5 @@
+{
+  "key": "health_badges", "name": "Health & safety badges", "icon": "badge", "kind": "section", "default_tier": "free",
+  "description": "Show the hygiene and safety practices you choose from a fixed list. Badges are your own statements; BizPage does not verify them.",
+  "default_limits": {}, "categories": ["salon"], "sort": 83
+}

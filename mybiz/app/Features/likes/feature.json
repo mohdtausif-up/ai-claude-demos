@@ -1,0 +1,10 @@
+{
+  "key": "likes",
+  "name": "Likes & Reactions",
+  "icon": "heart",
+  "description": "Visitors can like your page, products, photos and events.",
+  "kind": "capability",
+  "default_tier": "free",
+  "default_limits": {},
+  "sort": 100
+}

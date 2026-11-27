@@ -11,6 +11,7 @@ import { newAnnotationId, type AnnotationObject, type FontStyle, type Point } fr
 import { totalRotation } from '../../lib/geometry';
 import type { PageRef } from '../../lib/pageModel';
 import { runCommand } from '../../tools/organize/actions';
+import { useUiStore } from '../../store/uiStore';
 import { addAnnotation, updateAnnotation } from '../../tools/edit/commands';
 import { resolveFillStroke, TOOL_ANNOTATION_TYPE, useAnnotateStore, type AnnotateTool } from '../../store/annotateStore';
 import AnnotatePromptDialog from './AnnotatePromptDialog';
@@ -57,13 +58,17 @@ interface ObjMeta {
  * flatten-to-PDF path — see lib/annotations.ts and lib/flattenAnnotations.ts.
  */
 export default function AnnotateOverlay({ page, containerSize }: Props) {
-  const canvasElRef = useRef<HTMLCanvasElement>(null);
+  // React owns only this empty host <div>. The <canvas> Fabric wraps and re-parents is created
+  // imperatively inside it, so React never tries to remove a node Fabric has moved (which threw
+  // `removeChild` errors and crashed the editor when leaving annotate mode).
+  const hostRef = useRef<HTMLDivElement>(null);
   const fabricRef = useRef<fabric.Canvas | null>(null);
   const idToObj = useRef(new Map<string, fabric.Object>());
   const objMeta = useRef(new WeakMap<fabric.Object, ObjMeta>());
   const dragRef = useRef<{ tool: AnnotateTool; start: Point; obj: fabric.Object } | null>(null);
   const [prompt, setPrompt] = useState<{ kind: 'link' | 'note'; rect: PixelBox } | null>(null);
   const [signaturePicker, setSignaturePicker] = useState(false);
+  const imageInputRef = useRef<HTMLInputElement>(null);
   const rebuildGeneration = useRef(0);
 
   const tool = useAnnotateStore((s) => s.tool);
@@ -278,8 +283,13 @@ export default function AnnotateOverlay({ page, containerSize }: Props) {
 
   // ---- create the Fabric canvas once per mounted page ----
   useEffect(() => {
-    const el = canvasElRef.current;
-    if (!el) return;
+    const host = hostRef.current;
+    if (!host) return;
+    const el = document.createElement('canvas');
+    el.width = latest.current.containerSize.width;
+    el.height = latest.current.containerSize.height;
+    el.setAttribute('data-testid', 'annotate-canvas');
+    host.appendChild(el);
     const canvas = new fabric.Canvas(el, { selection: true, preserveObjectStacking: true, stopContextMenu: true });
     // Fabric moves the original <canvas> into its own wrapper div and drops
     // any classes/positioning we'd put on the element itself (our "absolute
@@ -464,6 +474,7 @@ export default function AnnotateOverlay({ page, containerSize }: Props) {
 
     return () => {
       canvas.dispose();
+      host.replaceChildren();
       fabricRef.current = null;
       idToObj.current.clear();
     };
@@ -492,7 +503,56 @@ export default function AnnotateOverlay({ page, containerSize }: Props) {
   // same as a click-without-drag placement elsewhere in this file.
   useEffect(() => {
     if (tool === 'signature') setSignaturePicker(true);
+    // The image tool, likewise, goes straight to a file chooser.
+    const input = imageInputRef.current;
+    if (tool !== 'image' || !input) return;
+    // Dismissing the chooser without a file returns to Select, so the tool can be picked again.
+    const onCancel = () => setTool('select');
+    input.addEventListener('cancel', onCancel);
+    input.click();
+    return () => input.removeEventListener('cancel', onCancel);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tool]);
+
+  /** Places an image (signature or picture) centered low on the page at 30% width, then returns to Select. */
+  const placeImage = (dataUrl: string, label: string) => {
+    const { rotation: rot, containerSize: size } = latest.current;
+    const img = new Image();
+    img.onload = () => {
+      const naturalWidth = img.naturalWidth || 1;
+      const naturalHeight = img.naturalHeight || 1;
+      const width = size.width * 0.3;
+      const height = Math.min(size.height * 0.9, width * (naturalHeight / naturalWidth));
+      const box: PixelBox = { left: (size.width - width) / 2, top: Math.max(0, size.height * 0.6 - height / 2), width, height };
+      const rect = canvasBoxToContentRect(box, rot, size);
+      commit({ id: newAnnotationId(), type: 'signature', rect, imageDataUrl: dataUrl, opacity: 1 }, label);
+      setTool('select');
+    };
+    img.onerror = () => {
+      useUiStore.getState().toast('error', 'That image could not be read.');
+      setTool('select');
+    };
+    img.src = dataUrl;
+  };
+
+  const onImageChosen = (file: File | undefined) => {
+    if (!file) {
+      setTool('select');
+      return;
+    }
+    if (!/^image\/(png|jpe?g)$/.test(file.type)) {
+      useUiStore.getState().toast('error', `${file.name} isn't a PNG or JPG image.`);
+      setTool('select');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => placeImage(String(reader.result), 'Add image');
+    reader.onerror = () => {
+      useUiStore.getState().toast('error', `${file.name} could not be read.`);
+      setTool('select');
+    };
+    reader.readAsDataURL(file);
+  };
 
   // Tool-mode wiring: which interactions are active right now.
   useEffect(() => {
@@ -528,7 +588,19 @@ export default function AnnotateOverlay({ page, containerSize }: Props) {
 
   return (
     <>
-      <canvas ref={canvasElRef} data-testid="annotate-canvas" width={containerSize.width} height={containerSize.height} className="absolute inset-0" />
+      <input
+        ref={imageInputRef}
+        type="file"
+        accept="image/png,image/jpeg"
+        data-testid="annotate-image-input"
+        aria-label="Choose an image to add"
+        className="hidden"
+        onChange={(e) => {
+          onImageChosen(e.target.files?.[0]);
+          e.target.value = '';
+        }}
+      />
+      <div ref={hostRef} className="absolute inset-0" />
       {prompt && (
         <AnnotatePromptDialog
           kind={prompt.kind}
@@ -558,24 +630,7 @@ export default function AnnotateOverlay({ page, containerSize }: Props) {
           }}
           onConfirm={(dataUrl) => {
             setSignaturePicker(false);
-            const { rotation: rot, containerSize: size } = latest.current;
-            const img = new Image();
-            img.onload = () => {
-              const naturalWidth = img.naturalWidth || 1;
-              const naturalHeight = img.naturalHeight || 1;
-              const width = size.width * 0.3;
-              const height = width * (naturalHeight / naturalWidth);
-              const box: PixelBox = {
-                left: (size.width - width) / 2,
-                top: size.height * 0.6 - height / 2,
-                width,
-                height,
-              };
-              const rect = canvasBoxToContentRect(box, rot, size);
-              commit({ id: newAnnotationId(), type: 'signature', rect, imageDataUrl: dataUrl, opacity: 1 }, 'Add signature');
-              setTool('select');
-            };
-            img.src = dataUrl;
+            placeImage(dataUrl, 'Add signature');
           }}
         />
       )}

@@ -1,0 +1,9 @@
+/* Classic — centered hero, calm layout, grid cards. Replacement written by QA B after the original file was overwritten during testing. */
+.tpl-classic .hero { text-align: center; padding: 64px 0 48px; }
+.tpl-classic .hero-media { border-radius: var(--radius, 12px); }
+.tpl-classic .hero h1 { font-size: clamp(30px, 6vw, 56px); letter-spacing: -.02em; }
+.tpl-classic .sec-title { text-align: center; }
+.tpl-classic .cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.tpl-classic .card { border-radius: var(--radius, 12px); }
+.tpl-classic .gallery { gap: 12px; }
+.tpl-classic .g-item img { border-radius: var(--radius, 12px); }

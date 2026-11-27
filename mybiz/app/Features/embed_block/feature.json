@@ -1,0 +1,15 @@
+{
+  "key": "embed_block", "name": "Embed block", "icon": "menu", "kind": "section", "default_tier": "business",
+  "description": "Paste a booking widget, form or player (Calendly, Typeform, Google Forms…). Runs in a secure sandbox.",
+  "default_limits": { "embeds": 0 }, "limit_labels": { "embeds": "embed blocks" }, "sort": 82,
+  "collections": {
+    "embeds": {
+      "label": "Embeds", "limit": "embeds", "title_field": "title", "subtitle_field": "height",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Title (shown above the embed)", "max": 150 },
+        { "name": "html", "type": "textarea", "label": "Embed code (HTML / iframe / script from the provider)", "required": true, "max": 20000 },
+        { "name": "height", "type": "number", "label": "Height in pixels (e.g. 600)" }
+      ]
+    }
+  }
+}

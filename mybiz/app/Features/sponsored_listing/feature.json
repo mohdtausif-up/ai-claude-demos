@@ -1,0 +1,2 @@
+{ "key": "sponsored_listing", "name": "Sponsored directory slot", "icon": "star", "kind": "capability", "default_tier": "business", "default_limits": {}, "sort": 248,
+  "description": "A Sponsored placement at the top of your category and city in the BizPage directory, for a set period." }

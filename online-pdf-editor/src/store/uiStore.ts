@@ -1,7 +1,10 @@
 import { create } from 'zustand';
 import type { FracRect } from '../lib/pageModel';
 
-export type ToolId = 'organize' | 'merge' | 'split' | 'extract' | 'insert' | 'rotate' | 'crop' | 'resize' | 'delete' | 'annotate' | 'fill-form';
+export type ToolId = 'organize' | 'merge' | 'split' | 'extract' | 'insert' | 'rotate' | 'crop' | 'resize' | 'delete' | 'annotate' | 'fill-form' | 'design-form';
+
+/** Dialog-driven tools launched from the Tools menu or a landing-page card. */
+export type ToolDialogId = 'ocr' | 'to-image' | 'to-text' | 'to-word' | 'compress' | 'compare';
 
 export interface Job {
   label: string;
@@ -54,6 +57,8 @@ interface UiStore {
   toasts: Toast[];
   confirm: ConfirmRequest | null;
   passwordPrompt: PasswordPromptRequest | null;
+  /** Which Phase-4 tool dialog is open (deliberately not reset with the document, so a landing card can queue one). */
+  toolDialog: ToolDialogId | null;
 
   setTool(tool: ToolId): void;
   setSelection(ids: string[], anchorId?: string | null): void;
@@ -69,6 +74,8 @@ interface UiStore {
   resolveConfirm(ok: boolean): void;
   askPassword(req: Omit<PasswordPromptRequest, 'resolve'>): Promise<string | null>;
   resolvePassword(password: string | null): void;
+  openToolDialog(id: ToolDialogId): void;
+  closeToolDialog(): void;
   reset(): void;
 }
 
@@ -94,6 +101,7 @@ const initial = {
 export const useUiStore = create<UiStore>((set, get) => ({
   ...initial,
   toasts: [],
+  toolDialog: null,
 
   setTool: (activeTool) => set({ activeTool, cropDraft: null }),
   setSelection: (selection, anchorId) => set({ selection, ...(anchorId !== undefined ? { anchorId } : {}) }),
@@ -133,6 +141,9 @@ export const useUiStore = create<UiStore>((set, get) => ({
     set({ passwordPrompt: null });
     req?.resolve(password);
   },
+
+  openToolDialog: (toolDialog) => set({ toolDialog }),
+  closeToolDialog: () => set({ toolDialog: null }),
 
   reset: () => set({ ...initial }),
 }));

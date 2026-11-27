@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import AnnotateOverlay from '../Annotate/AnnotateOverlay';
 import TextLayerHighlighter from '../Annotate/TextLayerHighlighter';
+import FieldDesignerOverlay from '../Forms/FieldDesignerOverlay';
 import FormFillOverlay from '../Forms/FormFillOverlay';
 import { FULL_RECT, rotateFracRect, totalRotation, unrotateFracRect } from '../../lib/geometry';
 import { useAnnotateStore } from '../../store/annotateStore';
@@ -47,13 +48,14 @@ export default function Viewer() {
   const cropping = activeTool === 'crop';
   const annotating = activeTool === 'annotate';
   const fillingForm = activeTool === 'fill-form';
+  const designingForm = activeTool === 'design-form';
   const annotateTool = useAnnotateStore((s) => s.tool);
   // The text-selection tools need the page's full, uncropped box so pdf.js's
   // text layer (which has no notion of our custom crop) stays aligned with it.
   const isMarkupTextTool = annotating && MARKUP_TEXT_TOOLS.has(annotateTool);
   // Form field widget rects are likewise stored in the page's original,
   // uncropped space (see formFields.ts) with no notion of our custom crop.
-  const showFullPage = cropping || isMarkupTextTool || fillingForm;
+  const showFullPage = cropping || isMarkupTextTool || fillingForm || designingForm;
 
   // Stable identity + change-guarded, so PageCanvas's effect (which depends on
   // this callback) doesn't re-run — and re-render this component — every frame.
@@ -125,6 +127,7 @@ export default function Viewer() {
             <TextLayerHighlighter page={page} sources={doc.sources} containerSize={pageSizePx} active={isMarkupTextTool} />
           )}
           {fillingForm && <FormFillOverlay page={page} containerSize={pageSizePx} />}
+          {designingForm && <FieldDesignerOverlay page={page} containerSize={pageSizePx} />}
         </div>
       </div>
 

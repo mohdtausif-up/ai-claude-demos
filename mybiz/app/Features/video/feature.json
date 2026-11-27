@@ -1,0 +1,23 @@
+{
+  "key": "video",
+  "name": "Video",
+  "icon": "play",
+  "description": "Embed YouTube or Vimeo videos — loaded only when the visitor taps play (fast & privacy-friendly).",
+  "kind": "section",
+  "default_tier": "premium",
+  "default_limits": { "videos": 0 },
+  "limit_labels": { "videos": "videos" },
+  "sort": 45,
+  "collections": {
+    "videos": {
+      "label": "Videos",
+      "limit": "videos",
+      "title_field": "title",
+      "subtitle_field": "url",
+      "fields": [
+        { "name": "url", "type": "url", "label": "YouTube or Vimeo link", "required": true, "validate": "video" },
+        { "name": "title", "type": "text", "label": "Title", "max": 150 }
+      ]
+    }
+  }
+}

@@ -16,7 +16,8 @@ export type AnnotateTool =
   | 'strikethrough'
   | 'link'
   | 'note'
-  | 'signature';
+  | 'signature'
+  | 'image';
 
 /** Maps a drawing tool to the annotation type it creates (markup tools share one type, distinguished by `kind`). */
 export const TOOL_ANNOTATION_TYPE: Partial<Record<AnnotateTool, AnnotationType>> = {

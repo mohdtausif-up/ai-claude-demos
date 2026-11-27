@@ -1,0 +1,6 @@
+{
+  "key": "merch", "name": "Merchandise", "icon": "tag", "kind": "section",
+  "description": "Shirts, scarves and other club merchandise. Tag catalog items as Merchandise and they appear here. Enquiries only; no payments.",
+  "default_tier": "free", "default_limits": {}, "limit_labels": {},
+  "categories": ["sports"], "sort": 310
+}

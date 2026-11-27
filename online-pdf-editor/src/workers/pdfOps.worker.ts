@@ -4,6 +4,11 @@
  * never freeze the UI. One worker per job: cancelling = terminating it.
  */
 import { zipSync } from 'fflate';
+import { processBatchItem } from '../lib/batch';
+import { canvasCodec } from '../lib/canvasCodec';
+import { embedOcrText } from '../lib/ocrText';
+import { compressPdfImages, extractImages } from '../lib/pdfImage';
+import { repairPdf } from '../lib/repair';
 import { serializeError } from '../lib/errors';
 import { buildMany, inspectPdf } from '../lib/pdfBuild';
 import type { JobRequest, JobResponse } from '../lib/jobTypes';
@@ -18,6 +23,32 @@ self.onmessage = async (event: MessageEvent<JobRequest>) => {
     if (req.type === 'inspect') {
       const result = await inspectPdf(req.bytes, req.name);
       post({ type: 'done', result: { kind: 'inspect', pages: result.pages } });
+      return;
+    }
+
+    if (req.type === 'embed-ocr') {
+      const bytes = await embedOcrText(req.bytes, req.wordsByPage);
+      post({ type: 'done', result: { kind: 'bytes', bytes } }, [bytes.buffer]);
+      return;
+    }
+    if (req.type === 'compress') {
+      const { bytes, stats } = await compressPdfImages(req.bytes, req.options, canvasCodec, onProgress);
+      post({ type: 'done', result: { kind: 'bytes', bytes, stats } });
+      return;
+    }
+    if (req.type === 'extract-images') {
+      const { images, skipped } = await extractImages(req.bytes);
+      post({ type: 'done', result: { kind: 'images', images, skipped } });
+      return;
+    }
+    if (req.type === 'repair') {
+      const bytes = await repairPdf(req.bytes);
+      post({ type: 'done', result: { kind: 'bytes', bytes } }, [bytes.buffer]);
+      return;
+    }
+    if (req.type === 'batch-item') {
+      const { bytes, stats } = await processBatchItem(req.bytes, req.name, req.spec, canvasCodec, onProgress);
+      post({ type: 'done', result: { kind: 'bytes', bytes, stats } });
       return;
     }
 

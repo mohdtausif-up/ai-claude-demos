@@ -1,0 +1,23 @@
+# Edge proxy with on-demand TLS for custom domains (M12).
+# Run: docker compose --profile edge up -d   (needs ports 80/443 reachable from the internet in production)
+{
+	on_demand_tls {
+		# Caddy only requests a certificate when BizPage confirms the hostname is an active custom domain.
+		ask http://app/internal/tls-ask
+	}
+}
+
+# Platform host
+{$PLATFORM_HOST:localhost} {
+	reverse_proxy app:80
+}
+
+# Any other hostname = a customer's custom domain
+https:// {
+	tls {
+		on_demand
+	}
+	reverse_proxy app:80 {
+		header_up X-Forwarded-Proto https
+	}
+}

@@ -1,0 +1,2 @@
+{ "key": "utm", "name": "Campaign link builder", "icon": "link", "kind": "capability", "default_tier": "premium", "default_limits": {}, "sort": 235,
+  "description": "Build trackable links for posters, ads and posts, and see which campaign brought visitors." }

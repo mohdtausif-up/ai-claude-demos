@@ -4,11 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-This repository currently contains **no source code** — only planning documents:
-- `PDF-Editor-PRD.md` — the full product requirements document (features, feasibility, architecture, UX, risks).
-- `AI-Build-Prompt.md` — the phased build prompt derived from the PRD, meant to be handed to a coding assistant.
+All five phases are built (see `README.md` for what each tool does and its disclosed limits). Source is in `src/`, unit tests next to the code (`npm test`), e2e in `e2e/` (`npm run test:e2e`, needs a fresh `npm run build` first because Playwright serves `dist/` via `vite preview`). `PDF-Editor-PRD.md` and `AI-Build-Prompt.md` remain the source of truth for scope. `DEPLOY.md` covers shared-hosting upload.
 
-There is no `package.json`, build tooling, or app scaffold yet. Before writing any code, read both files in full — they are the source of truth for scope, tech choices, and sequencing. Do not re-derive requirements from scratch; the PRD has already made the feasibility tradeoffs explicit (✅ fully feasible, ⚠️ feasible with caveats, 🔶 approximate only).
+Notes for future work: the vendored qpdf WASM build only supports encrypt/decrypt (C++ exceptions are compiled to hard aborts, so don't rely on qpdf for repair or any error-recovery path); OCR assets are copied into `public/tesseract/` by `scripts/copy-pdfjs-assets.mjs` (gitignored, regenerated on dev/build).
 
 ## What this project is
 

@@ -1,0 +1,29 @@
+{
+  "key": "offers",
+  "name": "Offers & Coupons",
+  "icon": "badge",
+  "description": "Time-limited promotions with coupon codes, countdown and claim counter. Auto-hide when expired.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "offers": 1 },
+  "limit_labels": { "offers": "active offers" },
+  "sort": 8,
+  "collections": {
+    "offers": {
+      "label": "Offers",
+      "limit": "offers",
+      "limit_scope": "active_window",
+      "title_field": "title",
+      "subtitle_field": "ends_at",
+      "image_field": "media_id",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Offer title", "required": true, "max": 150 },
+        { "name": "description", "type": "textarea", "label": "Details / terms", "max": 1000 },
+        { "name": "code", "type": "text", "label": "Coupon code (revealed when a visitor claims it)", "max": 40 },
+        { "name": "starts_at", "type": "datetime", "label": "Starts (optional)" },
+        { "name": "ends_at", "type": "datetime", "label": "Ends (optional — shows a countdown)" },
+        { "name": "media_id", "type": "image", "label": "Image" }
+      ]
+    }
+  }
+}

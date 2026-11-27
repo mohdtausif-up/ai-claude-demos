@@ -1,0 +1,20 @@
+{
+  "key": "ota_links", "name": "Booking site links", "icon": "link", "kind": "section",
+  "description": "Links to your listings on Booking.com, Airbnb, MakeMyTrip and other sites. Plain links only; BizPage takes no booking payments.",
+  "default_tier": "free", "default_limits": { "links": 2 }, "limit_labels": { "links": "links" },
+  "categories": ["hotel"], "sort": 305,
+  "collections": {
+    "ota_links": {
+      "label": "Booking-site links", "limit": "links", "title_field": "label", "subtitle_field": "provider",
+      "fields": [
+        { "name": "provider", "type": "select", "label": "Website", "options": [
+          { "value": "booking", "label": "Booking.com" }, { "value": "airbnb", "label": "Airbnb" }, { "value": "goibibo", "label": "Goibibo" },
+          { "value": "makemytrip", "label": "MakeMyTrip" }, { "value": "agoda", "label": "Agoda" }, { "value": "expedia", "label": "Expedia" },
+          { "value": "other", "label": "Other" }
+        ] },
+        { "name": "label", "type": "text", "label": "Button text (optional)", "max": 60 },
+        { "name": "url", "type": "url", "label": "Your listing link (https)", "required": true, "max": 500 }
+      ]
+    }
+  }
+}

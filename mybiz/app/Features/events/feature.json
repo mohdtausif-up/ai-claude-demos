@@ -1,0 +1,38 @@
+{
+  "key": "events",
+  "name": "Events",
+  "icon": "calendar",
+  "description": "Live, upcoming and past events with automatic status and expiry.",
+  "kind": "section",
+  "default_tier": "free",
+  "default_limits": { "active": 3, "archive": false },
+  "limit_labels": { "active": "active events", "archive": "past events archive" },
+  "sort": 40,
+  "collections": {
+    "events": {
+      "label": "Events",
+      "limit": "active",
+      "limit_scope": "active_events",
+      "title_field": "title",
+      "subtitle_field": "starts_at",
+      "image_field": "banner_media_id",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Title", "required": true, "max": 150 },
+        { "name": "starts_at", "type": "datetime", "label": "Starts", "required": true },
+        { "name": "ends_at", "type": "datetime", "label": "Ends (optional — defaults to 3 hours)" },
+        { "name": "venue", "type": "text", "label": "Venue", "max": 190 },
+        { "name": "description", "type": "textarea", "label": "Description", "max": 2000 },
+        { "name": "banner_media_id", "type": "image", "label": "Banner image" },
+        { "name": "link", "type": "url", "label": "Link (tickets, registration…)" },
+        { "name": "status_override", "type": "select", "label": "Status", "options": [
+          { "value": "", "label": "Automatic (from dates)" },
+          { "value": "live", "label": "Force: Live" },
+          { "value": "upcoming", "label": "Force: Upcoming" },
+          { "value": "past", "label": "Force: Past" },
+          { "value": "cancelled", "label": "Cancelled" }
+        ] },
+        { "name": "expires_at", "type": "datetime", "label": "Hide from archive after", "requires_limit": "archive" }
+      ]
+    }
+  }
+}

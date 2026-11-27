@@ -1,0 +1,10 @@
+{
+  "key": "social",
+  "name": "Social Links & Share",
+  "icon": "share",
+  "description": "Social profile icons, share buttons and QR code for your page.",
+  "kind": "capability",
+  "default_tier": "free",
+  "default_limits": {},
+  "sort": 110
+}

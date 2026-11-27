@@ -1,0 +1,22 @@
+{
+  "key": "happy_hour", "name": "Happy hour timer", "icon": "clock", "kind": "section",
+  "description": "Show when your happy hour is on, with a live countdown, or when the next one starts.",
+  "default_tier": "premium", "default_limits": { "windows": 0 }, "limit_labels": { "windows": "happy-hour windows" },
+  "categories": ["restaurant"], "sort": 301,
+  "collections": {
+    "happy_hours": {
+      "label": "Happy-hour windows", "limit": "windows", "title_field": "title", "subtitle_field": "start_time",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Name (e.g. Happy hour)", "required": true, "max": 100 },
+        { "name": "days", "type": "tags", "label": "Days", "options": [
+          { "value": "mon", "label": "Mon" }, { "value": "tue", "label": "Tue" }, { "value": "wed", "label": "Wed" },
+          { "value": "thu", "label": "Thu" }, { "value": "fri", "label": "Fri" }, { "value": "sat", "label": "Sat" },
+          { "value": "sun", "label": "Sun" }
+        ] },
+        { "name": "start_time", "type": "text", "label": "Starts (24h, e.g. 17:00)", "required": true, "max": 5 },
+        { "name": "end_time", "type": "text", "label": "Ends (24h, e.g. 19:00; earlier than start means past midnight)", "required": true, "max": 5 },
+        { "name": "note", "type": "text", "label": "Offer (e.g. 2 drinks for the price of 1)", "max": 120 }
+      ]
+    }
+  }
+}

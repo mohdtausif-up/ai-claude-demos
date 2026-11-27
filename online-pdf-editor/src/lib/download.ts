@@ -22,3 +22,9 @@ export function baseName(fileName: string): string {
 export function readFileBytes(file: File): Promise<Uint8Array> {
   return file.arrayBuffer().then((buf) => new Uint8Array(buf));
 }
+
+export function formatBytes(n: number): string {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MB`;
+}

@@ -1,0 +1,2 @@
+{ "key": "api_access", "name": "API & webhooks", "icon": "website", "kind": "capability", "default_tier": "business", "default_limits": {}, "sort": 230,
+  "description": "Connect your business to other tools: a read/write REST API with per-site keys, signed webhooks for new enquiries, reviews, bookings and offers, and Zapier / Make connections." }

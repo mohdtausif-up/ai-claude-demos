@@ -1,0 +1,27 @@
+{
+  "key": "case_study", "name": "Case studies", "icon": "chart", "kind": "section", "default_tier": "premium",
+  "description": "Longer project stories — client, challenge, approach and result, with a gallery. Each one gets its own page.",
+  "default_limits": { "case_studies": 0 }, "limit_labels": { "case_studies": "case studies" },
+  "categories": ["freelancer"], "sort": 89,
+  "collections": {
+    "case_studies": {
+      "label": "Case studies", "limit": "case_studies", "title_field": "title", "subtitle_field": "client_type", "image_field": "cover_media_id",
+      "fields": [
+        { "name": "title", "type": "text", "label": "Project title", "required": true, "max": 120 },
+        { "name": "client_type", "type": "text", "label": "Client type (e.g. Wedding couple, Brand)", "max": 80 },
+        { "name": "challenge", "type": "textarea", "label": "The challenge", "max": 2000 },
+        { "name": "approach", "type": "textarea", "label": "Our approach", "max": 2000 },
+        { "name": "result", "type": "textarea", "label": "The result", "max": 2000 },
+        { "name": "cover_media_id", "type": "image", "label": "Cover photo" }
+      ]
+    },
+    "case_photos": {
+      "label": "Case study photos", "title_field": "caption", "image_field": "media_id",
+      "fields": [
+        { "name": "case_id", "type": "ref", "label": "Case study", "required": true, "source": "case_studies", "source_label": "title" },
+        { "name": "media_id", "type": "image", "label": "Photo", "required": true },
+        { "name": "caption", "type": "text", "label": "Caption", "max": 190 }
+      ]
+    }
+  }
+}

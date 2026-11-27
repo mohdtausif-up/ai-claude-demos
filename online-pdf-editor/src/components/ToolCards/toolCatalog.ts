@@ -57,9 +57,10 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     id: 'convert',
     label: 'Convert',
     tools: [
-      { id: 'pdf-to-image', label: 'PDF to JPG/PNG', description: 'Coming in Phase 4.', icon: '🖼️', available: false },
-      { id: 'image-to-pdf', label: 'JPG/PNG to PDF', description: 'Coming in Phase 4.', icon: '📄', available: false },
-      { id: 'pdf-to-word', label: 'PDF to Word', description: 'Coming in Phase 4 — best effort.', icon: '📃', available: false },
+      { id: 'pdf-to-image', label: 'PDF to JPG/PNG', description: 'Render pages to images (ZIP for several pages).', icon: '🖼️', available: true },
+      { id: 'image-to-pdf', label: 'JPG/PNG to PDF', description: 'Turn images into a PDF, one page per image.', icon: '📄', available: true },
+      { id: 'pdf-to-text', label: 'PDF to text', description: 'Extract the selectable text as a .txt file.', icon: '🔤', available: true },
+      { id: 'pdf-to-word', label: 'PDF to Word', description: 'Best effort — text only; layout may not be preserved.', icon: '📃', available: true },
     ],
   },
   {
@@ -68,7 +69,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     tools: [
       { id: 'signature', label: 'Add signature', description: 'Draw, type or upload a signature and place it (via the Annotate tools).', icon: '✒️', available: true },
       { id: 'fill', label: 'Fill existing form', description: 'Fill text/checkbox/radio/dropdown fields already in a PDF; optionally flatten on export.', icon: '✍️', available: true },
-      { id: 'forms', label: 'Create form', description: 'Coming soon — adding new fields to a PDF is not yet supported.', icon: '🗒️', available: false },
+      { id: 'forms', label: 'Create form', description: 'Place text fields, checkboxes, radio buttons and dropdowns on any page.', icon: '🗒️', available: true },
     ],
   },
   {
@@ -81,11 +82,21 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   },
   {
     id: 'optimize',
-    label: 'Optimize',
+    label: 'Optimize & maintain',
     tools: [
-      { id: 'compress', label: 'Compress PDF', description: 'Coming in Phase 4.', icon: '🗜️', available: false },
-      { id: 'ocr', label: 'OCR (searchable PDF)', description: 'Coming in Phase 4.', icon: '🔍', available: false },
-      { id: 'compare', label: 'Compare PDFs', description: 'Coming in Phase 4.', icon: '🔬', available: false },
+      { id: 'compress', label: 'Compress PDF', description: 'Re-encode embedded images at a lower quality to shrink the file.', icon: '🗜️', available: true },
+      { id: 'ocr', label: 'OCR (searchable PDF)', description: 'Recognize text in scans and add an invisible, searchable layer.', icon: '🔍', available: true },
+      { id: 'compare', label: 'Compare PDFs', description: 'Text diff and pixel-level visual diff of two PDFs.', icon: '🔬', available: true },
+      { id: 'extract-images', label: 'Extract images', description: 'Save every picture in the PDF (JPEG as-is, others as PNG).', icon: '🧲', available: true },
+      { id: 'grayscale', label: 'Grayscale', description: 'Rasterize pages to grayscale (text becomes non-selectable).', icon: '🌫️', available: true },
+      { id: 'repair', label: 'Repair PDF', description: 'Best-effort recovery of a damaged file: rebuilds its structure and page list.', icon: '🩹', available: true },
+    ],
+  },
+  {
+    id: 'batch',
+    label: 'Batch',
+    tools: [
+      { id: 'batch', label: 'Batch process', description: 'Apply a watermark, page numbers, rotation, compression… to many PDFs at once.', icon: '📚', available: true },
     ],
   },
 ];

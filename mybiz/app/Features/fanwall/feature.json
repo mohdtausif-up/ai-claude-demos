@@ -1,0 +1,11 @@
+{
+  "key": "fanwall",
+  "name": "Fanwall",
+  "icon": "heart",
+  "description": "Visitors post messages and photos to your wall. You approve every post; pin your favourites.",
+  "kind": "section",
+  "default_tier": "premium",
+  "default_limits": { "posts_per_month": 0 },
+  "limit_labels": { "posts_per_month": "fan posts / month" },
+  "sort": 65
+}
